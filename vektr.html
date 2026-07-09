@@ -405,6 +405,48 @@ a.card h3{transition:color .3s var(--ease)}
 .extref h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:14px}
 .extref p{font-size:1.08rem;line-height:1.6;max-width:60ch;margin-bottom:26px}
 .extref .btn-red{color:#fff}
+
+/* ============ MEGA MENU ============ */
+.mm-item{position:relative}
+.mm-top{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-body);font-size:14.5px;color:var(--dim);
+  padding:8px 14px;border-radius:8px;background:none;border:0;cursor:pointer;transition:color .25s var(--ease)}
+.mm-top:hover,.mm-top.active{color:var(--white)}
+.mm-caret{font-size:10px;opacity:.7;transition:transform .25s var(--ease)}
+.mm-item:hover .mm-caret{transform:rotate(180deg)}
+.mm-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-8px);
+  min-width:max-content;background:rgba(8,8,9,.97);backdrop-filter:blur(18px);border:1px solid var(--line);
+  border-radius:14px;padding:22px;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);z-index:120;
+  box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.mm-item:hover .mm-panel,.mm-item:focus-within .mm-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+/* invisible bridge so hover doesn't drop between button and panel */
+.mm-item::after{content:"";position:absolute;top:100%;left:0;right:0;height:14px}
+.mm-grid{display:flex;gap:34px}
+.mm-col{min-width:210px}
+.mm-col h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.mm-col a{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:8px;color:var(--neon-white);
+  font-size:14.5px;font-weight:500;transition:background .2s var(--ease),color .2s var(--ease)}
+.mm-col a:hover{background:rgba(255,31,61,.08);color:var(--white)}
+.mm-col a.active{color:var(--red)}
+.mm-d{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--dimmer);letter-spacing:0}
+.mm-col a:hover .mm-d{color:var(--dim)}
+
+@media(max-width:900px){
+  .mm-item{width:100%}
+  .mm-top{width:100%;justify-content:space-between;font-size:16px;padding:14px 6px;color:var(--white)}
+  .mm-caret{transition:transform .25s var(--ease)}
+  .mm-panel{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;
+    background:transparent;backdrop-filter:none;border:0;border-radius:0;padding:0 0 10px 14px;
+    box-shadow:none;min-width:0;max-height:0;overflow:hidden;transition:max-height .3s var(--ease)}
+  .mm-item.open .mm-panel{max-height:1200px}
+  .mm-item.open .mm-caret{transform:rotate(180deg)}
+  .mm-item:hover .mm-panel{transform:none} /* disable hover-open on mobile */
+  .mm-item::after{display:none}
+  .mm-grid{flex-direction:column;gap:16px}
+  .mm-col{min-width:0}
+  .mm-col h4{margin-bottom:6px}
+  .mm-col a{padding:8px 8px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WeFight.AI","url":"https://wefight.ai","email":"team@wefight.ai","description":"WeFight.AI builds AI, Physical AI, and Robotics for Defense and Healthcare — sensing, awareness, and helpful machines, never weapons and never medicine.","sameAs":["https://linkedin.com/company/wefightai/","https://x.com/wefightai","https://www.instagram.com/wefightai","https://www.facebook.com/wefightai","https://www.threads.com/wefightai"]},{"@type":"WebPage","name":"VEKTR — self-healing mesh for denied environments · WeFight.AI","url":""https://wefight.ai/vektr.html"","description":"VEKTR is WeFight's self-healing communication mesh: no central hub, every node routes, frequency cycling beats jamming, and predictive resilience stays ahead of the attack. Coordination only.","about":"VEKTR self-healing tactical mesh network","isPartOf":{"@type":"WebSite","name":"WeFight.AI","url":"https://wefight.ai"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is VEKTR?","acceptedAnswer":{"@type":"Answer","text":"VEKTR is WeFight's self-healing mesh communication platform for denied environments. Every node routes data, so there is no hub to destroy; losing nodes reroutes traffic in milliseconds with no loss of capability."}},{"@type":"Question","name":"Is VEKTR offensive?","acceptedAnswer":{"@type":"Answer","text":"No. VEKTR is communication and coordination only — it keeps a formation connected and resilient. It carries no payload and conducts no attack."}}]}]}</script>
 </head>
@@ -412,7 +454,12 @@ a.card h3{transition:color .3s var(--ease)}
   <a class="brand" href="index.html"><span class="sig">Σ</span><b class="lw">WeFight</b><span class="lg">.ai</span></a>
   <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="menu">
-    <a href="index.html" class="">Home</a><a href="ai.html" class="">AI</a><a href="physical-ai.html" class="">Physical AI</a><a href="robotics.html" class="">Robotics</a><a href="defense.html" class="">Defense</a><a href="healthcare.html" class="">Healthcare</a><a href="cephai.html" class="">CEPHAI</a><a href="research.html" class="">Research</a><a href="about.html" class="">About</a>
+    <a href="index.html" class="">Home</a>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Capability<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>The three arms</h4><a href="ai.html" class="">AI — the thinking layer<span class="mm-d">Situational awareness</span></a><a href="physical-ai.html" class="">Physical AI — the bridge<span class="mm-d">Footing & safe motion</span></a><a href="robotics.html" class="">Robotics — the body<span class="mm-d">Carriers & companions</span></a></div><div class="mm-col"><h4>In Defense</h4><a href="ai-defense.html" class="">AI in Defense<span class="mm-d">The protected picture</span></a><a href="physical-ai-defense.html" class="">Physical AI in Defense<span class="mm-d">Sovereign & sure-footed</span></a><a href="robotics-defense.html" class="">Robots for Defense<span class="mm-d">ATLAS, SENTRY & the fleet</span></a></div><div class="mm-col"><h4>In Healthcare</h4><a href="ai-healthcare.html" class="">AI in Healthcare<span class="mm-d">A facility that knows itself</span></a><a href="physical-ai-healthcare.html" class="">Physical AI in Healthcare<span class="mm-d">The corridor pass</span></a><a href="robotics-healthcare.html" class="">Robots for Healthcare<span class="mm-d">Carriers & companions</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Industries<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>Defense</h4><a href="defense.html" class="">Defense overview<span class="mm-d">Five domains, full lifecycle</span></a><a href="robotics-defense.html" class="">Robots for Defense<span class="mm-d">The unarmed working fleet</span></a><a href="vektr.html" class="active">VEKTR<span class="mm-d">The self-healing mesh</span></a></div><div class="mm-col"><h4>Healthcare</h4><a href="healthcare.html" class="">Healthcare overview<span class="mm-d">Support, never medicine</span></a><a href="robotics-healthcare.html" class="">Robots for Healthcare<span class="mm-d">Beside the clinician</span></a><a href="aeon.html" class="">AEON<span class="mm-d">The gentle presence</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top active" aria-haspopup="true">Platforms<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>Flagship platforms</h4><a href="cephai.html" class="">CEPHAI<span class="mm-d">The octopus architecture</span></a><a href="aeon.html" class="">AEON<span class="mm-d">The gentle presence</span></a><a href="vektr.html" class="active">VEKTR<span class="mm-d">The network with no center</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Research<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>The Open Lab</h4><a href="research.html" class="">All programs<span class="mm-d">How research reaches the ground</span></a><a href="research-sight.html" class="">Ο · Sight<span class="mm-d">Awareness</span></a><a href="research-ground.html" class="">Φ · Ground<span class="mm-d">Footing</span></a><a href="research-hands.html" class="">Ρ · Hands<span class="mm-d">Touch</span></a></div><div class="mm-col"><h4>Programs</h4><a href="research-together.html" class="">Λ · Together<span class="mm-d">Coordination</span></a><a href="research-company.html" class="">Ω · Company<span class="mm-d">Presence</span></a><a href="research-make.html" class="">Μ · Make<span class="mm-d">Volume</span></a><a href="research-learn.html" class="">Δ · Learn<span class="mm-d">People</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Company<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>WeFight</h4><a href="about.html" class="">About<span class="mm-d">A small company, large intent</span></a><a href="join.html" class="">Join & partner<span class="mm-d">Six ways in</span></a><a href="contact.html" class="">Contact<span class="mm-d">Start the conversation</span></a></div></div></div></div>
     <a href="contact.html" class="cta ">Contact</a>
   </div>
 </nav><header class="sec" style="padding-top:150px">
@@ -519,6 +566,19 @@ a.card h3{transition:color .3s var(--ease)}
     burger.addEventListener('click',function(){ menu.classList.toggle('open'); });
     menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
   }
+
+  // mega-menu accordion on mobile (tap top-level to expand its panel)
+  document.querySelectorAll('.mm-top').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      if(window.matchMedia('(max-width:900px)').matches){
+        e.preventDefault();
+        var item=btn.closest('.mm-item');
+        var wasOpen=item.classList.contains('open');
+        document.querySelectorAll('.mm-item.open').forEach(function(i){if(i!==item)i.classList.remove('open');});
+        item.classList.toggle('open',!wasOpen);
+      }
+    });
+  });
 
   // scroll reveal
   var io=new IntersectionObserver(function(es){

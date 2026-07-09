@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEPHAI — the octopus-evolved robotics architecture · WeFight.AI</title>
-<meta name="ai-summary" content="CEPHAI is WeFight&#x27;s octopus-inspired flagship robotics architecture: distributed intelligence, a reconfigurable skeleton-free body, adaptive signatures, self-repair, fine chemical sensing, and self-erasure. It comes in six scale classes and serves both Defense and Healthcare, running on mature-node chips without cloud dependency."><meta name="description" content="CEPHAI is WeFight&#x27;s flagship robotics platform, inspired by the octopus: distributed intelligence, a reconfigurable body, adaptive sensing, six scale classes, for Defense and Healthcare.">
-<link rel="canonical" href="https://wefight.ai/cephai.html">
+<title>AI for Defense — situational awareness · WeFight.AI</title>
+<meta name="ai-summary" content="WeFight&#x27;s AI for Defense, named Alpha, builds one live picture of a protected place from existing sensors: an awareness spine, legacy-camera retrofits, predictive upkeep, passive spectrum awareness, and short and long planning. It runs at the edge, is detection and awareness only, and never conducts electronic attack."><meta name="description" content="WeFight&#x27;s AI for Defense fuses existing sensors into one live picture — awareness spine, legacy retrofit, predictive upkeep, spectrum awareness, and planning. Detection only; a human decides.">
+<link rel="canonical" href="https://wefight.ai/ai-defense.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeFight.AI">
-<meta property="og:title" content="CEPHAI — the octopus-evolved robotics architecture · WeFight.AI">
-<meta property="og:description" content="CEPHAI is WeFight&#x27;s flagship robotics platform, inspired by the octopus: distributed intelligence, a reconfigurable body, adaptive sensing, six scale classes, for Defense and Healthcare.">
-<meta property="og:url" content="https://wefight.ai/cephai.html">
+<meta property="og:title" content="AI for Defense — situational awareness · WeFight.AI">
+<meta property="og:description" content="WeFight&#x27;s AI for Defense fuses existing sensors into one live picture — awareness spine, legacy retrofit, predictive upkeep, spectrum awareness, and planning. Detection only; a human decides.">
+<meta property="og:url" content="https://wefight.ai/ai-defense.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wefightai">
-<meta name="twitter:title" content="CEPHAI — the octopus-evolved robotics architecture · WeFight.AI">
-<meta name="twitter:description" content="CEPHAI is WeFight&#x27;s flagship robotics platform, inspired by the octopus: distributed intelligence, a reconfigurable body, adaptive sensing, six scale classes, for Defense and Healthcare.">
+<meta name="twitter:title" content="AI for Defense — situational awareness · WeFight.AI">
+<meta name="twitter:description" content="WeFight&#x27;s AI for Defense fuses existing sensors into one live picture — awareness spine, legacy retrofit, predictive upkeep, spectrum awareness, and planning. Detection only; a human decides.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,66 +405,73 @@ a.card h3{transition:color .3s var(--ease)}
 .extref h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:14px}
 .extref p{font-size:1.08rem;line-height:1.6;max-width:60ch;margin-bottom:26px}
 .extref .btn-red{color:#fff}
+
+/* ============ MEGA MENU ============ */
+.mm-item{position:relative}
+.mm-top{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-body);font-size:14.5px;color:var(--dim);
+  padding:8px 14px;border-radius:8px;background:none;border:0;cursor:pointer;transition:color .25s var(--ease)}
+.mm-top:hover,.mm-top.active{color:var(--white)}
+.mm-caret{font-size:10px;opacity:.7;transition:transform .25s var(--ease)}
+.mm-item:hover .mm-caret{transform:rotate(180deg)}
+.mm-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-8px);
+  min-width:max-content;background:rgba(8,8,9,.97);backdrop-filter:blur(18px);border:1px solid var(--line);
+  border-radius:14px;padding:22px;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);z-index:120;
+  box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.mm-item:hover .mm-panel,.mm-item:focus-within .mm-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+/* invisible bridge so hover doesn't drop between button and panel */
+.mm-item::after{content:"";position:absolute;top:100%;left:0;right:0;height:14px}
+.mm-grid{display:flex;gap:34px}
+.mm-col{min-width:210px}
+.mm-col h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.mm-col a{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:8px;color:var(--neon-white);
+  font-size:14.5px;font-weight:500;transition:background .2s var(--ease),color .2s var(--ease)}
+.mm-col a:hover{background:rgba(255,31,61,.08);color:var(--white)}
+.mm-col a.active{color:var(--red)}
+.mm-d{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--dimmer);letter-spacing:0}
+.mm-col a:hover .mm-d{color:var(--dim)}
+
+@media(max-width:900px){
+  .mm-item{width:100%}
+  .mm-top{width:100%;justify-content:space-between;font-size:16px;padding:14px 6px;color:var(--white)}
+  .mm-caret{transition:transform .25s var(--ease)}
+  .mm-panel{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;
+    background:transparent;backdrop-filter:none;border:0;border-radius:0;padding:0 0 10px 14px;
+    box-shadow:none;min-width:0;max-height:0;overflow:hidden;transition:max-height .3s var(--ease)}
+  .mm-item.open .mm-panel{max-height:1200px}
+  .mm-item.open .mm-caret{transform:rotate(180deg)}
+  .mm-item:hover .mm-panel{transform:none} /* disable hover-open on mobile */
+  .mm-item::after{display:none}
+  .mm-grid{flex-direction:column;gap:16px}
+  .mm-col{min-width:0}
+  .mm-col h4{margin-bottom:6px}
+  .mm-col a{padding:8px 8px}
+}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WeFight.AI","url":"https://wefight.ai","email":"team@wefight.ai","description":"WeFight.AI builds AI, Physical AI, and Robotics for Defense and Healthcare — sensing, awareness, and helpful machines, never weapons and never medicine.","sameAs":["https://linkedin.com/company/wefightai/","https://x.com/wefightai","https://www.instagram.com/wefightai","https://www.facebook.com/wefightai","https://www.threads.com/wefightai"]},{"@type":"WebPage","name":"CEPHAI — the octopus-evolved robotics architecture · WeFight.AI","url":""https://wefight.ai/cephai.html"","description":"CEPHAI is WeFight's flagship robotics platform, inspired by the octopus: distributed intelligence, a reconfigurable body, adaptive sensing, six scale classes, for Defense and Healthcare.","about":"CEPHAI octopus-inspired robotics platform","isPartOf":{"@type":"WebSite","name":"WeFight.AI","url":"https://wefight.ai"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is CEPHAI?","acceptedAnswer":{"@type":"Answer","text":"CEPHAI is WeFight's flagship robotics architecture, inspired by the octopus: distributed intelligence, a reconfigurable body with no rigid skeleton, and adaptive sensing. It comes in six scale classes from dust-sized sensors to large walkers, serving both Defense and Healthcare."}},{"@type":"Question","name":"Does CEPHAI need advanced chips or the cloud?","acceptedAnswer":{"@type":"Answer","text":"No. Its AI runs on mature-node chips found in everyday devices — globally available and hard to sanction — and it operates air-gapped by default, so nothing leaves the unit unless a person authorizes it."}},{"@type":"Question","name":"Is CEPHAI a weapon?","acceptedAnswer":{"@type":"Answer","text":"No. CEPHAI senses, handles, carries, and reconfigures. It never carries or triggers a payload; a human holds every decision."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WeFight.AI","url":"https://wefight.ai","email":"team@wefight.ai","description":"WeFight.AI builds AI, Physical AI, and Robotics for Defense and Healthcare — sensing, awareness, and helpful machines, never weapons and never medicine.","sameAs":["https://linkedin.com/company/wefightai/","https://x.com/wefightai","https://www.instagram.com/wefightai","https://www.facebook.com/wefightai","https://www.threads.com/wefightai"]},{"@type":"WebPage","name":"AI for Defense — situational awareness · WeFight.AI","url":""https://wefight.ai/ai-defense.html"","description":"WeFight's AI for Defense fuses existing sensors into one live picture — awareness spine, legacy retrofit, predictive upkeep, spectrum awareness, and planning. Detection only; a human decides.","about":"Situational awareness AI for defense","isPartOf":{"@type":"WebSite","name":"WeFight.AI","url":"https://wefight.ai"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does WeFight's AI help defense?","acceptedAnswer":{"@type":"Answer","text":"It fuses a site's existing sensors into one plain-language picture that flags what matters and plans ahead, running locally so it works without a network. It is detection, awareness, and planning only — a human always decides."}},{"@type":"Question","name":"Does WeFight's defense AI conduct electronic attack?","acceptedAnswer":{"@type":"Answer","text":"No. It listens passively for what does not belong and alerts people. It never jams, spoofs, or attacks."}}]}]}</script>
 </head>
 <body><nav class="nav">
   <a class="brand" href="index.html"><span class="sig">Σ</span><b class="lw">WeFight</b><span class="lg">.ai</span></a>
   <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="menu">
-    <a href="index.html" class="">Home</a><a href="ai.html" class="">AI</a><a href="physical-ai.html" class="">Physical AI</a><a href="robotics.html" class="">Robotics</a><a href="defense.html" class="">Defense</a><a href="healthcare.html" class="">Healthcare</a><a href="cephai.html" class="active">CEPHAI</a><a href="research.html" class="">Research</a><a href="about.html" class="">About</a>
+    <a href="index.html" class="">Home</a>
+    <div class="mm-item"><button class="mm-top active" aria-haspopup="true">Capability<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>The three arms</h4><a href="ai.html" class="">AI — the thinking layer<span class="mm-d">Situational awareness</span></a><a href="physical-ai.html" class="">Physical AI — the bridge<span class="mm-d">Footing & safe motion</span></a><a href="robotics.html" class="">Robotics — the body<span class="mm-d">Carriers & companions</span></a></div><div class="mm-col"><h4>In Defense</h4><a href="ai-defense.html" class="active">AI in Defense<span class="mm-d">The protected picture</span></a><a href="physical-ai-defense.html" class="">Physical AI in Defense<span class="mm-d">Sovereign & sure-footed</span></a><a href="robotics-defense.html" class="">Robots for Defense<span class="mm-d">ATLAS, SENTRY & the fleet</span></a></div><div class="mm-col"><h4>In Healthcare</h4><a href="ai-healthcare.html" class="">AI in Healthcare<span class="mm-d">A facility that knows itself</span></a><a href="physical-ai-healthcare.html" class="">Physical AI in Healthcare<span class="mm-d">The corridor pass</span></a><a href="robotics-healthcare.html" class="">Robots for Healthcare<span class="mm-d">Carriers & companions</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Industries<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>Defense</h4><a href="defense.html" class="">Defense overview<span class="mm-d">Five domains, full lifecycle</span></a><a href="robotics-defense.html" class="">Robots for Defense<span class="mm-d">The unarmed working fleet</span></a><a href="vektr.html" class="">VEKTR<span class="mm-d">The self-healing mesh</span></a></div><div class="mm-col"><h4>Healthcare</h4><a href="healthcare.html" class="">Healthcare overview<span class="mm-d">Support, never medicine</span></a><a href="robotics-healthcare.html" class="">Robots for Healthcare<span class="mm-d">Beside the clinician</span></a><a href="aeon.html" class="">AEON<span class="mm-d">The gentle presence</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Platforms<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>Flagship platforms</h4><a href="cephai.html" class="">CEPHAI<span class="mm-d">The octopus architecture</span></a><a href="aeon.html" class="">AEON<span class="mm-d">The gentle presence</span></a><a href="vektr.html" class="">VEKTR<span class="mm-d">The network with no center</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Research<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>The Open Lab</h4><a href="research.html" class="">All programs<span class="mm-d">How research reaches the ground</span></a><a href="research-sight.html" class="">Ο · Sight<span class="mm-d">Awareness</span></a><a href="research-ground.html" class="">Φ · Ground<span class="mm-d">Footing</span></a><a href="research-hands.html" class="">Ρ · Hands<span class="mm-d">Touch</span></a></div><div class="mm-col"><h4>Programs</h4><a href="research-together.html" class="">Λ · Together<span class="mm-d">Coordination</span></a><a href="research-company.html" class="">Ω · Company<span class="mm-d">Presence</span></a><a href="research-make.html" class="">Μ · Make<span class="mm-d">Volume</span></a><a href="research-learn.html" class="">Δ · Learn<span class="mm-d">People</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Company<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>WeFight</h4><a href="about.html" class="">About<span class="mm-d">A small company, large intent</span></a><a href="join.html" class="">Join & partner<span class="mm-d">Six ways in</span></a><a href="contact.html" class="">Contact<span class="mm-d">Start the conversation</span></a></div></div></div></div>
     <a href="contact.html" class="cta ">Contact</a>
   </div>
 </nav><header class="sec" style="padding-top:150px">
   <div class="wrap">
     <div class="grid g2" style="align-items:center;gap:48px">
       <div data-reveal>
-        <span class="eyebrow">Flagship platform · Ξ</span>
-        <h1>CEPHAI — one <span class="glow-red">architecture</span>, many bodies.</h1>
-        <p class="lead" style="margin-top:24px">Cephalopod-Evolved Platform for Hybrid Autonomous Intelligence. Drawn from 300 million years of octopus evolution: distributed intelligence, no rigid skeleton, a body that reconfigures for the mission in front of it. The same architecture becomes a manipulator, a sensor tower, or a carrier — across both Defense and Healthcare.</p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px"><a class="btn btn-red" href="contact.html">Talk to us <span class="arw">→</span></a><a class="btn btn-ghost" href="research.html">The research →</a></div>
+        <span class="eyebrow">Α · Alpha for Defense</span>
+        <h1>Awareness that <span class="glow-red">sees</span> the whole field.</h1>
+        <p class="lead" style="margin-top:24px">The thinking layer, pointed at protection. It fuses whatever sensors a site already owns — old cameras included — into one live picture that answers what is happening, what is about to happen, what matters most, and who should act. Detection, awareness, and planning only; a human always decides.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px"><a class="btn btn-red" href="contact.html">Talk to us <span class="arw">→</span></a><a class="btn btn-ghost" href="defense.html">Defense →</a></div>
       </div>
       <div data-reveal data-d="2" class="float"><svg class="illo" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-<defs>
-  <filter id="gr" x="-40%" y="-40%" width="180%" height="180%">
-    <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge>
-    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <filter id="gs" x="-60%" y="-60%" width="220%" height="220%">
-    <feGaussianBlur stdDeviation="6" result="b"/><feMerge>
-    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <radialGradient id="halo" cx="50%" cy="42%" r="60%">
-    <stop offset="0%" stop-color="#ff1f3d" stop-opacity="0.16"/>
-    <stop offset="100%" stop-color="#ff1f3d" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#f4f6ff"/>
-  </linearGradient>
-  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#2bff88"/>
-  </linearGradient>
-</defs><rect width="100%" height="100%" fill="#000"/><rect width="100%" height="100%" fill="url(#halo)"/><path class="trail-path" d="M420,240 Q560,312 680,158" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/><circle cx="680" cy="158" r="3" fill="#f4f6ff" filter="url(#gr)"/><path class="trail-path" d="M408,268 Q507,384 592,319" fill="none" stroke="#ff1f3d" stroke-width="2.2" stroke-linecap="round" filter="url(#gs)" opacity="1"/><circle cx="592" cy="319" r="3" fill="#ff1f3d" filter="url(#gr)"/><path class="trail-path" d="M380,280 Q380,372 380,433" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/><circle cx="380" cy="433" r="3" fill="#f4f6ff" filter="url(#gr)"/><path class="trail-path" d="M352,268 Q253,282 168,435" fill="none" stroke="#ff1f3d" stroke-width="2.2" stroke-linecap="round" filter="url(#gs)" opacity="1"/><circle cx="168" cy="435" r="3" fill="#ff1f3d" filter="url(#gr)"/><path class="trail-path" d="M340,240 Q200,168 80,322" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/><circle cx="80" cy="322" r="3" fill="#f4f6ff" filter="url(#gr)"/><path class="trail-path" d="M352,212 Q253,96 168,161" fill="none" stroke="#ff1f3d" stroke-width="2.2" stroke-linecap="round" filter="url(#gs)" opacity="1"/><circle cx="168" cy="161" r="3" fill="#ff1f3d" filter="url(#gr)"/><path class="trail-path" d="M380,200 Q380,108 380,47" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/><circle cx="380" cy="47" r="3" fill="#f4f6ff" filter="url(#gr)"/><path class="trail-path" d="M408,212 Q507,198 592,45" fill="none" stroke="#ff1f3d" stroke-width="2.2" stroke-linecap="round" filter="url(#gs)" opacity="1"/><circle cx="592" cy="45" r="3" fill="#ff1f3d" filter="url(#gr)"/>
-    <circle cx="380" cy="240" r="34" fill="none" stroke="url(#rw)" stroke-width="2.4" filter="url(#gs)"/>
-    <circle cx="380" cy="240" r="8" fill="#ff1f3d" filter="url(#gs)"/></svg></div>
-    </div>
-  </div>
-</header><div class="greekbar"><div class="track"><span><b>Σ</b>the whole</span><span><b>Α</b>AI</span><span><b>Φ</b>Physical AI</span><span><b>Ρ</b>Robotics</span><span><b>Μ</b>Making</span><span><b>Δ</b>Teaching</span><span><b>Ω</b>Caring</span><span><b>Ο</b>awareness</span><span><b>Θ</b>deterrence</span><span><b>Π</b>the line</span><span><b>Σ</b>the whole</span><span><b>Α</b>AI</span><span><b>Φ</b>Physical AI</span><span><b>Ρ</b>Robotics</span><span><b>Μ</b>Making</span><span><b>Δ</b>Teaching</span><span><b>Ω</b>Caring</span><span><b>Ο</b>awareness</span><span><b>Θ</b>deterrence</span><span><b>Π</b>the line</span></div></div><section class="sec"><div class="wrap">
-      <div class="sec-head" data-reveal><span class="eyebrow">Why the octopus</span>
-      <h2>Every advantage traces to biology.</h2>
-      <p>Evolution spent 300 million years solving problems we are only now learning to build. We borrow the answers, not the animal.</p></div>
-      <div class="grid g3"><div class="card" data-reveal data-d="1"><div class="k">Distributed mind</div><h3>The arms think too</h3><p>Two-thirds of an octopus's neurons live in its arms. Our architecture pushes intelligence to every subsystem — if the central processor is lost, the limbs keep working.</p></div><div class="card" data-reveal data-d="2"><div class="k">Adaptive signature</div><h3>Match, don't hide</h3><p>An octopus changes color and texture in a heartbeat. Our platforms adapt their thermal, acoustic, and electromagnetic signatures to their surroundings — quiet, without dedicated stealth hardware.</p></div><div class="card" data-reveal data-d="3"><div class="k">No rigid skeleton</div><h3>Reconfigure, don't rebuild</h3><p>An octopus fits through any gap larger than its beak. Our modular bodies physically reconfigure — the same platform becomes a manipulator, a scanner, or a load-carrier.</p></div><div class="card" data-reveal data-d="4"><div class="k">Self-repair</div><h3>Route around damage</h3><p>An octopus regrows an arm. Our platforms patch a failed circuit, reroute around a lost component, and keep their footing through damage that would strand a rigid machine.</p></div><div class="card" data-reveal data-d="1"><div class="k">Fine sensing</div><h3>Taste the air</h3><p>Every sucker on an octopus arm tastes and smells. CEPHAI sensing detects chemical, biological, and radiological traces far below human perception — and hands the reading to a person.</p></div><div class="card" data-reveal data-d="2"><div class="k">Ink defense</div><h3>Leave nothing behind</h3><p>An octopus clouds the water and vanishes. A captured platform erases its own memory and keys — the machine may be lost, but the knowledge inside it is not. It clears a memory, not a room.</p></div></div>
-    </div></section><section class="sec"><div class="wrap">
-      <div class="sec-head" data-reveal><span class="eyebrow">Scale classes</span>
-      <h2>Six sizes. One architecture.</h2>
-      <p>From dust to a walking frame — the same intelligence, the same parts family, the same training. Choose the body the mission needs.</p></div>
-      <div class="scale"><div class="scls red" data-reveal data-d="1"><div class="scls-n">PICO</div><p>Dust-scale sensors, deploy-and-forget. Environmental and signature watch at the edge of what can be measured.</p></div><div class="scls red" data-reveal data-d="2"><div class="scls-n">NANO</div><p>Insect-scale scouts for spaces no other sensor fits — air sampling, acoustic watch, the quiet corners.</p></div><div class="scls red" data-reveal data-d="3"><div class="scls-n">MICRO</div><p>Hand-carried reconnaissance for tunnel mapping and building clearance. Cheap enough to be expendable intelligence.</p></div><div class="scls red" data-reveal data-d="4"><div class="scls-n">MESO</div><p>Dog-scale crawlers — the workhorse. Logistics through hard ground, specimen and supply transport, patient inspection.</p></div><div class="scls red" data-reveal data-d="1"><div class="scls-n">MACRO</div><p>Vehicle-scale platforms. Mobile sensing labs, sealed sample handling, and containerized capability that deploys in hours.</p></div><div class="scls red" data-reveal data-d="2"><div class="scls-n">EXO</div><p>The largest class — crewed heavy-logistics walkers for construction and carry in places people should not linger.</p></div></div>
-    </div></section><section class="sec-sm"><div class="wrap">
-      <div class="sec-head" data-reveal><span class="eyebrow">How CEPHAI works</span><h2>Built to run anywhere, own nothing it can't.</h2></div>
-      <div class="specgrid"><div class="spec" data-reveal><div class="sk">AI core</div><div class="sv">Foundation-grade reasoning compressed onto mature-node chips — the same silicon found in cars and appliances. No advanced-foundry dependency, no cloud, globally available and hard to sanction.</div></div><div class="spec" data-reveal><div class="sk">Sealed handling</div><div class="sv">Hyper-sealed sample work with single-use cassettes: zero cross-contamination and no human contact with hazardous material. The containment never opens.</div></div><div class="spec" data-reveal><div class="sk">Air-gapped</div><div class="sv">Disconnected by default. An optional mesh uplink only when secure comms exist. Nothing leaves the unit unless a person authorizes it.</div></div><div class="spec" data-reveal><div class="sk">Field form</div><div class="sv">Helicopter- or truck-portable, rated across harsh cold, heat, dust, and altitude. Deploys in hours; a known agent identified in about ninety minutes.</div></div></div>
-    </div></section><section class="sec"><div class="wrap"><div class="doors">
-      <a class="door" href="defense.html" data-reveal>
-        <div class="dsvg"><svg class="illo" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
 <defs>
   <filter id="gr" x="-40%" y="-40%" width="180%" height="180%">
     <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge>
@@ -488,38 +495,28 @@ a.card h3{transition:color .3s var(--ease)}
     <path class="trail-path" d="M60,380 C220,300 540,300 700,380" fill="none" stroke="#ff1f3d" stroke-width="2.6" stroke-linecap="round" filter="url(#gs)" opacity="1"/>
     <path class="trail-path" d="M60,380 C220,320 540,320 700,380" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
     <circle cx="120" cy="140" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="340" cy="140" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="560" cy="140" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="120" cy="260" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="340" cy="260" r="7" fill="none" stroke="#ff1f3d" stroke-width="2.2" opacity="1" filter="url(#gr)"/><circle cx="340" cy="260" r="3" fill="#ff1f3d" filter="url(#gs)"/><circle cx="560" cy="260" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="120" cy="380" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="340" cy="380" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="560" cy="380" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/></svg></div>
-        <h3 class="glow-red">CEPHAI in Defense</h3><p>Sealed CBRN sensing, tunnel and structure reconnaissance, and reconfigurable carriers that read hazards a person should never walk toward.</p><span class="go">Defense uses →</span>
-      </a>
-      <a class="door green" href="healthcare.html" data-reveal data-d="2">
-        <div class="dsvg"><svg class="illo" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-<defs>
-  <filter id="gr" x="-40%" y="-40%" width="180%" height="180%">
-    <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge>
-    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <filter id="gs" x="-60%" y="-60%" width="220%" height="220%">
-    <feGaussianBlur stdDeviation="6" result="b"/><feMerge>
-    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <radialGradient id="halo" cx="50%" cy="42%" r="60%">
-    <stop offset="0%" stop-color="#ff1f3d" stop-opacity="0.16"/>
-    <stop offset="100%" stop-color="#ff1f3d" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#f4f6ff"/>
-  </linearGradient>
-  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#2bff88"/>
-  </linearGradient>
-</defs><rect width="100%" height="100%" fill="#000"/><rect width="100%" height="100%" fill="url(#halo)"/>
-    <path class="trail-path" d="M40,240 L200,240 L230,180 L260,300 L300,120 L340,240 L720,240" fill="none" stroke="#2bff88" stroke-width="2.6" stroke-linecap="round" filter="url(#gs)" opacity="1"/>
-    <path class="trail-path" d="M40,300 C240,300 260,300 720,300" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
-    <circle cx="300" cy="120" r="5" fill="url(#rg)" filter="url(#gs)"/>
-    <circle cx="720" cy="240" r="6" fill="#2bff88" filter="url(#gs)"/></svg></div>
-        <h3 class="glow-green">CEPHAI in Healthcare</h3><p>Sealed specimen handling, gentle soft-manipulation for work near bodies, and logistics crawlers that move samples and supplies through busy facilities.</p><span class="go">Healthcare uses →</span>
-      </a>
-    </div></div></section><section class="sec"><div class="wrap"><div class="band" data-reveal>
-    <h2>Reconfigure the machine to the mission.</h2><p>CEPHAI is how we build across both industries from one architecture. Tell us the mission and we'll tell you the body.</p>
+    </div>
+  </div>
+</header><section class="sec"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">What we deploy now</span><h2>One picture of a protected place.</h2></div>
+      <div class="grid g3"><div class="card" data-reveal data-d="1"><div class="k">Ο</div><h3>The awareness spine</h3><p>Whatever sensors a site owns, fused into one live picture with plain-language priorities — perimeter, sky, road, coast. Detection and awareness only.</p></div><div class="card" data-reveal data-d="2"><div class="k">retrofit</div><h3>Legacy made intelligent</h3><p>Old field cameras and monitors upgraded with small local computers that classify on the spot — person, vehicle, animal, craft — without sending video anywhere. Often our first sale.</p></div><div class="card" data-reveal data-d="3"><div class="k">upkeep</div><h3>Upkeep before breakdown</h3><p>Vehicles and equipment read from their own signals. The system learns each machine's normal and flags drift before failure — readiness becomes a schedule, not a hope.</p></div><div class="card" data-reveal data-d="4"><div class="k">spectrum</div><h3>Spectrum awareness</h3><p>Passive listening for what does not belong near a perimeter. Detection and alerting only — never jamming, never electronic attack.</p></div><div class="card" data-reveal data-d="1"><div class="k">plan</div><h3>Planning, short and long</h3><p>Given traffic, weather, equipment ages, and staffing, what a site will need next quarter and in five years — an infrastructure plan instead of an annual scramble.</p></div><div class="card" data-reveal data-d="2"><div class="k">edge</div><h3>Sovereign at the edge</h3><p>Everything runs on small computers at the site. The picture survives a dropped network, and data never has to leave the ground it was born on.</p></div></div>
+    </div></section><section class="sec"><div class="wrap"><div class="prosewrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">The protective picture</span><h2>One field, one picture, one plain brief.</h2></div>
+      <div class="prose red"><p data-reveal>A protected place produces more signals than any team can read: camera feeds, radar tracks, gate logs, vehicle telemetry, supply records, weather, radio noise. Today most of it is watched by tired eyes or not watched at all. <strong>The oldest failure in protection is that the information existed, and nobody saw it in time.</strong> Alpha's defense work exists to close exactly that gap.</p><p data-reveal>The system takes whatever sensors a site already owns — old cameras included — adds affordable ones where gaps exist, and fuses everything into a single live picture. It answers four questions at any moment: what is happening, what is about to happen, what matters most, and who should act. <strong>Detection and awareness only; a human always decides.</strong></p><p data-reveal>Everything runs at the edge, because protected places distrust clouds for good reasons: connections drop, and data that leaves a site can be lost. The advanced track uses the best available edge processors; the resilient track runs compressed models on plain hardware. The picture survives the bad day — which is the only day that matters.</p></div>
+    </div></div></section><section class="sec"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">In practice</span><h2>What the awareness spine does at a protected site.</h2></div>
+      <div class="ddwrap"><div class="dd red" data-reveal>
+          <div class="dd-n">01</div>
+          <div><h3>It starts with what you own</h3><p>The first move is never rip-and-replace. Alpha takes the cameras, radar, gate logs, and vehicle telemetry a site already runs — however old or mismatched — and fuses them into one coherent picture. The cheapest, fastest value is hidden in equipment already paid for, and the legacy-retrofit is often our first sale precisely because it proves itself on hardware the buyer already owns.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">02</div>
+          <div><h3>It sorts the flood into a brief</h3><p>A protected place produces more signals than any watch can read. Alpha turns that flood into a short, ranked, human-readable brief — this matters now, this is about to matter, this can wait — so a control room stops drowning and a small team can genuinely know a large area without burning out.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">03</div>
+          <div><h3>It predicts failure before it strands anyone</h3><p>Vehicles and equipment report their health through their own signals. Alpha learns each machine's normal and flags drift before failure, turning readiness from a clipboard exercise and a hope into a schedule: service this one this week, order that part now, this fleet is good for the season.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">04</div>
+          <div><h3>It plans the site's future</h3><p>Given a site's traffic, weather, equipment ages, and staffing, Alpha projects what it will need next quarter and in five years — sensors, spares, power, bandwidth, trained people. A commander gets an infrastructure plan instead of an annual scramble.</p></div></div></div></div></section><section class="sec-sm"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Keep exploring</span><h2>Related</h2></div>
+      <div class="xlinks"><a class="xlink red" href="ai.html" data-reveal><span>AI · the thinking layer</span><span class="arw">→</span></a><a class="xlink red" href="defense.html" data-reveal><span>Defense</span><span class="arw">→</span></a><a class="xlink red" href="research-sight.html" data-reveal><span>Sight · research</span><span class="arw">→</span></a></div></div></section><section class="sec"><div class="wrap"><div class="band" data-reveal>
+    <h2>See the whole field, on the bad day too.</h2><p>We've started placing awareness spines at real protected sites. Tell us what you protect.</p>
     <div class="actions"><a class="btn btn-red" href="contact.html">Contact us <span class="arw">→</span></a></div>
   </div></div></section><footer class="foot"><div class="wrap">
     <div class="foot-top">
@@ -565,6 +562,19 @@ a.card h3{transition:color .3s var(--ease)}
     burger.addEventListener('click',function(){ menu.classList.toggle('open'); });
     menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
   }
+
+  // mega-menu accordion on mobile (tap top-level to expand its panel)
+  document.querySelectorAll('.mm-top').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      if(window.matchMedia('(max-width:900px)').matches){
+        e.preventDefault();
+        var item=btn.closest('.mm-item');
+        var wasOpen=item.classList.contains('open');
+        document.querySelectorAll('.mm-item.open').forEach(function(i){if(i!==item)i.classList.remove('open');});
+        item.classList.toggle('open',!wasOpen);
+      }
+    });
+  });
 
   // scroll reveal
   var io=new IntersectionObserver(function(es){

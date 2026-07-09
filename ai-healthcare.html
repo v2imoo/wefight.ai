@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI for Healthcare — facility awareness · WeFight.AI</title>
-<meta name="ai-summary" content="WeFight&#x27;s AI for Healthcare, named Alpha, gives a facility one live picture of itself: beds, queues, supplies, staffing, and equipment health, plus district networks and planning. It measures and flags readings by urgency but never diagnoses; a clinician always concludes."><meta name="description" content="WeFight&#x27;s AI for Healthcare fuses beds, queues, supplies, staffing, and equipment health into one live picture, links district networks, and plans ahead. It measures and flags; a clinician concludes.">
-<link rel="canonical" href="https://wefight.ai/ai-healthcare.html">
+<title>AI — Situational awareness that makes a place knowable · WeFight.AI</title>
+<meta name="ai-summary" content="WeFight&#x27;s AI arm, named Alpha, builds situational awareness for Defense and Healthcare. It fuses existing sensors into one plain-language picture that answers what is happening, what is about to happen, what matters most, and who should act. It runs on local hardware and never decides on its own."><meta name="description" content="WeFight&#x27;s AI arm (Alpha) builds situational awareness: one plain picture of a place from existing sensors, running locally, planning ahead. A human holds every decision.">
+<link rel="canonical" href="https://wefight.ai/ai.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeFight.AI">
-<meta property="og:title" content="AI for Healthcare — facility awareness · WeFight.AI">
-<meta property="og:description" content="WeFight&#x27;s AI for Healthcare fuses beds, queues, supplies, staffing, and equipment health into one live picture, links district networks, and plans ahead. It measures and flags; a clinician concludes.">
-<meta property="og:url" content="https://wefight.ai/ai-healthcare.html">
+<meta property="og:title" content="AI — Situational awareness that makes a place knowable · WeFight.AI">
+<meta property="og:description" content="WeFight&#x27;s AI arm (Alpha) builds situational awareness: one plain picture of a place from existing sensors, running locally, planning ahead. A human holds every decision.">
+<meta property="og:url" content="https://wefight.ai/ai.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wefightai">
-<meta name="twitter:title" content="AI for Healthcare — facility awareness · WeFight.AI">
-<meta name="twitter:description" content="WeFight&#x27;s AI for Healthcare fuses beds, queues, supplies, staffing, and equipment health into one live picture, links district networks, and plans ahead. It measures and flags; a clinician concludes.">
+<meta name="twitter:title" content="AI — Situational awareness that makes a place knowable · WeFight.AI">
+<meta name="twitter:description" content="WeFight&#x27;s AI arm (Alpha) builds situational awareness: one plain picture of a place from existing sensors, running locally, planning ahead. A human holds every decision.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,26 +405,152 @@ a.card h3{transition:color .3s var(--ease)}
 .extref h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:14px}
 .extref p{font-size:1.08rem;line-height:1.6;max-width:60ch;margin-bottom:26px}
 .extref .btn-red{color:#fff}
+
+/* ============ MEGA MENU ============ */
+.mm-item{position:relative}
+.mm-top{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-body);font-size:14.5px;color:var(--dim);
+  padding:8px 14px;border-radius:8px;background:none;border:0;cursor:pointer;transition:color .25s var(--ease)}
+.mm-top:hover,.mm-top.active{color:var(--white)}
+.mm-caret{font-size:10px;opacity:.7;transition:transform .25s var(--ease)}
+.mm-item:hover .mm-caret{transform:rotate(180deg)}
+.mm-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-8px);
+  min-width:max-content;background:rgba(8,8,9,.97);backdrop-filter:blur(18px);border:1px solid var(--line);
+  border-radius:14px;padding:22px;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);z-index:120;
+  box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.mm-item:hover .mm-panel,.mm-item:focus-within .mm-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+/* invisible bridge so hover doesn't drop between button and panel */
+.mm-item::after{content:"";position:absolute;top:100%;left:0;right:0;height:14px}
+.mm-grid{display:flex;gap:34px}
+.mm-col{min-width:210px}
+.mm-col h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.mm-col a{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:8px;color:var(--neon-white);
+  font-size:14.5px;font-weight:500;transition:background .2s var(--ease),color .2s var(--ease)}
+.mm-col a:hover{background:rgba(255,31,61,.08);color:var(--white)}
+.mm-col a.active{color:var(--red)}
+.mm-d{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--dimmer);letter-spacing:0}
+.mm-col a:hover .mm-d{color:var(--dim)}
+
+@media(max-width:900px){
+  .mm-item{width:100%}
+  .mm-top{width:100%;justify-content:space-between;font-size:16px;padding:14px 6px;color:var(--white)}
+  .mm-caret{transition:transform .25s var(--ease)}
+  .mm-panel{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;
+    background:transparent;backdrop-filter:none;border:0;border-radius:0;padding:0 0 10px 14px;
+    box-shadow:none;min-width:0;max-height:0;overflow:hidden;transition:max-height .3s var(--ease)}
+  .mm-item.open .mm-panel{max-height:1200px}
+  .mm-item.open .mm-caret{transform:rotate(180deg)}
+  .mm-item:hover .mm-panel{transform:none} /* disable hover-open on mobile */
+  .mm-item::after{display:none}
+  .mm-grid{flex-direction:column;gap:16px}
+  .mm-col{min-width:0}
+  .mm-col h4{margin-bottom:6px}
+  .mm-col a{padding:8px 8px}
+}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WeFight.AI","url":"https://wefight.ai","email":"team@wefight.ai","description":"WeFight.AI builds AI, Physical AI, and Robotics for Defense and Healthcare — sensing, awareness, and helpful machines, never weapons and never medicine.","sameAs":["https://linkedin.com/company/wefightai/","https://x.com/wefightai","https://www.instagram.com/wefightai","https://www.facebook.com/wefightai","https://www.threads.com/wefightai"]},{"@type":"WebPage","name":"AI for Healthcare — facility awareness · WeFight.AI","url":""https://wefight.ai/ai-healthcare.html"","description":"WeFight's AI for Healthcare fuses beds, queues, supplies, staffing, and equipment health into one live picture, links district networks, and plans ahead. It measures and flags; a clinician concludes.","about":"Facility awareness AI for healthcare","isPartOf":{"@type":"WebSite","name":"WeFight.AI","url":"https://wefight.ai"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does WeFight's AI help healthcare?","acceptedAnswer":{"@type":"Answer","text":"It fuses a facility's own signals — beds, queues, supplies, staffing, equipment health — into one plain picture with priorities, and plans ahead. It measures and flags but never diagnoses; a clinician concludes."}},{"@type":"Question","name":"Does WeFight's healthcare AI diagnose patients?","acceptedAnswer":{"@type":"Answer","text":"No. It sorts and flags readings by urgency using careful language — 'needs review', never 'has condition' — and a clinician always makes the medical judgment."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WeFight.AI","url":"https://wefight.ai","email":"team@wefight.ai","description":"WeFight.AI builds AI, Physical AI, and Robotics for Defense and Healthcare — sensing, awareness, and helpful machines, never weapons and never medicine.","sameAs":["https://linkedin.com/company/wefightai/","https://x.com/wefightai","https://www.instagram.com/wefightai","https://www.facebook.com/wefightai","https://www.threads.com/wefightai"]},{"@type":"WebPage","name":"AI — Situational awareness that makes a place knowable · WeFight.AI","url":""https://wefight.ai/ai.html"","description":"WeFight's AI arm (Alpha) builds situational awareness: one plain picture of a place from existing sensors, running locally, planning ahead. A human holds every decision.","about":"Situational awareness AI for Defense and Healthcare","isPartOf":{"@type":"WebSite","name":"WeFight.AI","url":"https://wefight.ai"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is WeFight's approach to AI?","acceptedAnswer":{"@type":"Answer","text":"WeFight focuses on situational awareness rather than building large general models. Its AI reads a specific place from existing sensors and produces one plain-language picture with sorted priorities, running on local hardware so it works without a network."}},{"@type":"Question","name":"Does WeFight's AI make decisions on its own?","acceptedAnswer":{"@type":"Answer","text":"No. The AI senses, summarizes, and recommends; a human always holds the decision."}}]}]}</script>
 </head>
 <body><nav class="nav">
   <a class="brand" href="index.html"><span class="sig">Σ</span><b class="lw">WeFight</b><span class="lg">.ai</span></a>
   <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="menu">
-    <a href="index.html" class="">Home</a><a href="ai.html" class="">AI</a><a href="physical-ai.html" class="">Physical AI</a><a href="robotics.html" class="">Robotics</a><a href="defense.html" class="">Defense</a><a href="healthcare.html" class="">Healthcare</a><a href="cephai.html" class="">CEPHAI</a><a href="research.html" class="">Research</a><a href="about.html" class="">About</a>
+    <a href="index.html" class="">Home</a>
+    <div class="mm-item"><button class="mm-top active" aria-haspopup="true">Capability<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>The three arms</h4><a href="ai.html" class="active">AI — the thinking layer<span class="mm-d">Situational awareness</span></a><a href="physical-ai.html" class="">Physical AI — the bridge<span class="mm-d">Footing & safe motion</span></a><a href="robotics.html" class="">Robotics — the body<span class="mm-d">Carriers & companions</span></a></div><div class="mm-col"><h4>In Defense</h4><a href="ai-defense.html" class="">AI in Defense<span class="mm-d">The protected picture</span></a><a href="physical-ai-defense.html" class="">Physical AI in Defense<span class="mm-d">Sovereign & sure-footed</span></a><a href="robotics-defense.html" class="">Robots for Defense<span class="mm-d">ATLAS, SENTRY & the fleet</span></a></div><div class="mm-col"><h4>In Healthcare</h4><a href="ai-healthcare.html" class="">AI in Healthcare<span class="mm-d">A facility that knows itself</span></a><a href="physical-ai-healthcare.html" class="">Physical AI in Healthcare<span class="mm-d">The corridor pass</span></a><a href="robotics-healthcare.html" class="">Robots for Healthcare<span class="mm-d">Carriers & companions</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Industries<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>Defense</h4><a href="defense.html" class="">Defense overview<span class="mm-d">Five domains, full lifecycle</span></a><a href="robotics-defense.html" class="">Robots for Defense<span class="mm-d">The unarmed working fleet</span></a><a href="vektr.html" class="">VEKTR<span class="mm-d">The self-healing mesh</span></a></div><div class="mm-col"><h4>Healthcare</h4><a href="healthcare.html" class="">Healthcare overview<span class="mm-d">Support, never medicine</span></a><a href="robotics-healthcare.html" class="">Robots for Healthcare<span class="mm-d">Beside the clinician</span></a><a href="aeon.html" class="">AEON<span class="mm-d">The gentle presence</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Platforms<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>Flagship platforms</h4><a href="cephai.html" class="">CEPHAI<span class="mm-d">The octopus architecture</span></a><a href="aeon.html" class="">AEON<span class="mm-d">The gentle presence</span></a><a href="vektr.html" class="">VEKTR<span class="mm-d">The network with no center</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Research<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>The Open Lab</h4><a href="research.html" class="">All programs<span class="mm-d">How research reaches the ground</span></a><a href="research-sight.html" class="">Ο · Sight<span class="mm-d">Awareness</span></a><a href="research-ground.html" class="">Φ · Ground<span class="mm-d">Footing</span></a><a href="research-hands.html" class="">Ρ · Hands<span class="mm-d">Touch</span></a></div><div class="mm-col"><h4>Programs</h4><a href="research-together.html" class="">Λ · Together<span class="mm-d">Coordination</span></a><a href="research-company.html" class="">Ω · Company<span class="mm-d">Presence</span></a><a href="research-make.html" class="">Μ · Make<span class="mm-d">Volume</span></a><a href="research-learn.html" class="">Δ · Learn<span class="mm-d">People</span></a></div></div></div></div>
+    <div class="mm-item"><button class="mm-top " aria-haspopup="true">Company<span class="mm-caret">▾</span></button><div class="mm-panel"><div class="mm-grid"><div class="mm-col"><h4>WeFight</h4><a href="about.html" class="">About<span class="mm-d">A small company, large intent</span></a><a href="join.html" class="">Join & partner<span class="mm-d">Six ways in</span></a><a href="contact.html" class="">Contact<span class="mm-d">Start the conversation</span></a></div></div></div></div>
     <a href="contact.html" class="cta ">Contact</a>
   </div>
 </nav><header class="sec" style="padding-top:150px">
   <div class="wrap">
     <div class="grid g2" style="align-items:center;gap:48px">
       <div data-reveal>
-        <span class="eyebrow">Α · Alpha for Healthcare</span>
-        <h1>A facility that finally <span class="glow-green">knows itself</span>.</h1>
-        <p class="lead" style="margin-top:24px">The thinking layer, tuned to care. Beds, queues, supplies, staffing pressure, equipment health, and patient flow fused into one live picture with plain priorities. The ward sister sees this hour; the director sees every facility on one page. It measures and flags; a clinician concludes.</p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px"><a class="btn btn-green" href="contact.html">Talk to us <span class="arw">→</span></a><a class="btn btn-ghost" href="healthcare.html">Healthcare →</a></div>
+        <span class="eyebrow">Α · Alpha — the thinking layer</span>
+        <h1>AI that makes a place <span class="glow-red">knowable</span>.</h1>
+        <p class="lead" style="margin-top:24px">We don't chase the race for the biggest model — that belongs to a few giants. Our center of gravity is situational awareness: taking the best intelligence each year offers and putting it to work on real ground, where things are dusty, crowded, and urgent.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px"><a class="btn btn-red" href="contact.html">Talk to us <span class="arw">→</span></a><a class="btn btn-ghost" href="research.html">Research →</a></div>
       </div>
       <div data-reveal data-d="2" class="float"><svg class="illo" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <filter id="gr" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge>
+    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="gs" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge>
+    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo" cx="50%" cy="42%" r="60%">
+    <stop offset="0%" stop-color="#ff1f3d" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#ff1f3d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#f4f6ff"/>
+  </linearGradient>
+  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#2bff88"/>
+  </linearGradient>
+</defs><rect width="100%" height="100%" fill="#000"/><rect width="100%" height="100%" fill="url(#halo)"/><circle cx="60" cy="140" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="114" cy="177" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="168" cy="214" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="222" cy="251" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="276" cy="288" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="330" cy="165" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="384" cy="202" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="438" cy="239" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="492" cy="276" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="546" cy="153" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="600" cy="190" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/><circle cx="654" cy="227" r="2.5" fill="#f4f6ff" opacity="0.5" filter="url(#gr)"/>
+    <path class="trail-path" d="M40,300 C180,300 220,180 380,180 C540,180 560,300 720,300" fill="none" stroke="#ff1f3d" stroke-width="2.6" stroke-linecap="round" filter="url(#gs)" opacity="1"/>
+    <path class="trail-path" d="M60,140 C160,150 240,240 380,180" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
+    <path class="trail-path" d="M114,300 C220,260 300,200 380,180" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
+    <path class="trail-path" d="M168,90 C260,150 320,190 380,180" fill="none" stroke="#ff1f3d" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
+    <circle cx="380" cy="180" r="6" fill="url(#rw)" filter="url(#gs)"/>
+    <circle cx="720" cy="300" r="6" fill="#ff1f3d" filter="url(#gs)"/></svg></div>
+    </div>
+  </div>
+</header><section class="sec"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Four plain questions</span>
+      <h2>The awareness spine — Omicron (Ο).</h2>
+      <p>A place makes a constant weather of signals: cameras, readings, logs, movements, absences. Our system stands quietly inside that weather and answers four questions at any moment.</p></div>
+      <div class="grid g4"><div class="card" data-reveal data-d="1"><div class="k">Ο · now</div><h3>What is happening?</h3><p>One live picture of this place — this ward, this perimeter, this depot — fused from whatever sensors already exist plus the affordable ones we add.</p></div><div class="card" data-reveal data-d="2"><div class="k">Ο · next</div><h3>What is about to happen?</h3><p>Which machine will fail this week, which stock runs out Thursday, which corner needs watching tonight. Awareness that plans, not just watches.</p></div><div class="card" data-reveal data-d="3"><div class="k">Ο · matters</div><h3>What matters most?</h3><p>Alerts sorted by priority and written in plain language, because a warning nobody understands is not a warning.</p></div><div class="card" data-reveal data-d="4"><div class="k">Ο · who</div><h3>Who should act?</h3><p>The right person told the right thing, before they act. The decision always stays with the human.</p></div></div>
+    </div></section><section class="sec-sm"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">How it's built</span><h2>Small, sharp, local, durable.</h2></div>
+      <div class="rows"><div class="row" data-reveal><div class="rk">Edge first</div><div><h3>Runs where the work is</h3><p>Everything runs on small computers at the site by default — because connections drop, and data that leaves a place can be lost. The picture survives a bad network.</p></div></div><div class="row" data-reveal><div class="rk">Two tracks</div><div><h3>Advanced and unstoppable</h3><p>One version uses the best available processors; another runs compressed models on plain, locally bought hardware. It may be slower. It is never dark.</p></div></div><div class="row" data-reveal><div class="rk">Plain speech</div><div><h3>Answers a busy person can use</h3><p>Query by voice or short text in the working language; answers come back short. Built for long days, not demos.</p></div></div><div class="row" data-reveal><div class="rk">Rehearsed</div><div><h3>Tested on the bad day first</h3><p>Every model is tried in simulation against the site's own worst conditions — fog, dust, lost signal — before it earns a live role.</p></div></div></div>
+    </div></section><section class="sec"><div class="wrap"><div class="prosewrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Why awareness, not the biggest brain</span><h2>We are not in the race you think we're in.</h2></div>
+      <div class="prose red"><p data-reveal>The race to build the largest, cleverest general model will be won by a handful of firms with enormous budgets and enormous data centers. <strong>We are not running that race, and we will not pretend to.</strong> Joining that whirlwind is a way for a small company to disappear. What almost nobody is building well is the layer that knows what is happening in a specific place, right now, and what should happen next.</p><p data-reveal>That layer is situational awareness, and it is our whole center of gravity. We take the best intelligence available in any given year — from any maker, on either compute track — and put it to work on the ground, where things are dusty, crowded, urgent, and real. The cleverness we care about is not in the model; it is in <strong>making a specific place knowable to the specific person who has to act</strong>.</p><p data-reveal>This is why our AI runs at the edge, in plain language, on two tracks. A hospital that loses its clever system when a licence changes hands, or when the network drops, was never really served. Awareness that only works on a good day, on borrowed hardware, is not awareness — it is a demo.</p></div>
+    </div></div></section><section class="sec"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">The method</span><h2>How Alpha earns trust.</h2></div>
+      <div class="ddwrap"><div class="dd red" data-reveal>
+          <div class="dd-n">01</div>
+          <div><h3>It uses what you already own</h3><p>The first move is never rip-and-replace. Alpha takes the sensors, cameras, and records a place already has — however old or mismatched — and makes them speak with one voice. The cheapest, fastest value is hidden in equipment already paid for.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">02</div>
+          <div><h3>It speaks plainly</h3><p>A warning nobody understands is not a warning. Alpha writes its findings in short, ranked, human-readable briefs — the ward sister sees this hour, the director sees the week — with no dashboard-diving and no jargon.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">03</div>
+          <div><h3>It admits what it doesn't know</h3><p>Alpha flags when it is guessing and says how sure it is. A system that hides its own doubt is more dangerous than one that admits it, especially where a person is about to act on what it says.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">04</div>
+          <div><h3>It plans, not just watches</h3><p>Beyond the live picture, Alpha looks forward: which machine to service this week, which stock to move today, what a place will need in a year and in five. Awareness that only watches is a dashboard; awareness that plans is a colleague.</p></div></div></div></div></section><section class="sec"><div class="wrap"><div class="doors">
+      <a class="door" href="ai-defense.html" data-reveal>
+        <div class="dsvg"><svg class="illo" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <filter id="gr" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge>
+    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="gs" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge>
+    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo" cx="50%" cy="42%" r="60%">
+    <stop offset="0%" stop-color="#ff1f3d" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#ff1f3d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#f4f6ff"/>
+  </linearGradient>
+  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#2bff88"/>
+  </linearGradient>
+</defs><rect width="100%" height="100%" fill="#000"/><rect width="100%" height="100%" fill="url(#halo)"/>
+    <path class="trail-path" d="M60,380 C220,300 540,300 700,380" fill="none" stroke="#ff1f3d" stroke-width="2.6" stroke-linecap="round" filter="url(#gs)" opacity="1"/>
+    <path class="trail-path" d="M60,380 C220,320 540,320 700,380" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
+    <circle cx="120" cy="140" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="340" cy="140" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="560" cy="140" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="120" cy="260" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="340" cy="260" r="7" fill="none" stroke="#ff1f3d" stroke-width="2.2" opacity="1" filter="url(#gr)"/><circle cx="340" cy="260" r="3" fill="#ff1f3d" filter="url(#gs)"/><circle cx="560" cy="260" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="120" cy="380" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="340" cy="380" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/><circle cx="560" cy="380" r="6" fill="none" stroke="#f4f6ff" stroke-width="1.4" opacity="0.5" filter="url(#gr)"/></svg></div>
+        <h3 class="glow-red">AI in Defense</h3><p>Awareness of a protected place — perimeter, sky, road, coast — from the sensors you already own. Detection and planning only.</p><span class="go">AI · Defense →</span>
+      </a>
+      <a class="door green" href="ai-healthcare.html" data-reveal data-d="2">
+        <div class="dsvg"><svg class="illo" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
 <defs>
   <filter id="gr" x="-40%" y="-40%" width="180%" height="180%">
     <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge>
@@ -449,28 +575,12 @@ a.card h3{transition:color .3s var(--ease)}
     <path class="trail-path" d="M40,300 C240,300 260,300 720,300" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
     <circle cx="300" cy="120" r="5" fill="url(#rg)" filter="url(#gs)"/>
     <circle cx="720" cy="240" r="6" fill="#2bff88" filter="url(#gs)"/></svg></div>
-    </div>
-  </div>
-</header><section class="sec"><div class="wrap">
-      <div class="sec-head" data-reveal><span class="eyebrow">What we deploy now</span><h2>The whole facility, on one honest page.</h2></div>
-      <div class="grid g3"><div class="card" data-reveal data-d="1"><div class="k">Ο</div><h3>Facility awareness</h3><p>Beds, queues, supplies, staffing pressure, and equipment health in one live picture. Run the day on a clear view instead of memory and firefighting.</p></div><div class="card" data-reveal data-d="2"><div class="k">equip</div><h3>Equipment health</h3><p>Monitors, pumps, imaging machines, cold-chain fridges — each learns its own normal and flags drift before failure. In thin-service terrains, that is the difference between a working clinic and a closed room.</p></div><div class="card" data-reveal data-d="3"><div class="k">supply</div><h3>Supply intelligence</h3><p>Stocks, expiries, and consumption watched continuously; reorders suggested before shortages; expired batches flagged before use. The pharmacy stops surprising you.</p></div><div class="card" data-reveal data-d="4"><div class="k">sort</div><h3>Measurement sorting</h3><p>Readings from stations and companions sorted by urgency so the clinician's queue starts with who most needs them. It says 'needs review', never 'has condition'.</p></div><div class="card" data-reveal data-d="1"><div class="k">district</div><h3>District networks</h3><p>Many small facilities linked into one supported network — one awareness picture, one supply plan, one roster of visiting specialists routed where the need is.</p></div><div class="card" data-reveal data-d="2"><div class="k">plan</div><h3>Planning, short and long</h3><p>What a facility will need next quarter and in five years — beds, machines, spares, power, people. Growth planned, not improvised.</p></div></div>
-    </div></section><section class="sec"><div class="wrap"><div class="prosewrap">
-      <div class="sec-head" data-reveal><span class="eyebrow">A facility that knows itself</span><h2>Run the day on a clear view, not on memory.</h2></div>
-      <div class="prose green"><p data-reveal>A busy facility does not know itself. Which beds are truly free, which queue is silently growing, which supplies will run out Thursday, which machine is drifting toward failure, which patient's readings changed an hour ago in a folder nobody has opened. <strong>The knowledge exists in fragments; nobody has the whole picture</strong>, so the day is run on memory and firefighting.</p><p data-reveal>Alpha's healthcare work fuses those fragments into one live picture with plain priorities. The ward sister sees what matters this hour; the administrator sees the week; the group director sees every facility on one page. In thin-service terrains, predicting a cold-chain fridge failure and pre-ordering the part is <strong>the difference between a working clinic and a closed room.</strong></p><p data-reveal>It measures and flags; it never diagnoses. The words it uses are careful — <strong>'needs review', never 'has condition'</strong> — and a clinician always makes the medical judgment. Patient data stays local by default, processed at the facility, because health records are among the most sensitive data there is.</p></div>
-    </div></div></section><section class="sec"><div class="wrap">
-      <div class="sec-head" data-reveal><span class="eyebrow">In practice</span><h2>What facility awareness does on a shift.</h2></div>
-      <div class="ddwrap"><div class="dd green" data-reveal>
-          <div class="dd-n">01</div>
-          <div><h3>It gives the day one honest page</h3><p>Instead of running a facility on memory and firefighting, Alpha fuses beds, queues, supplies, staffing pressure, and equipment health into one live picture with plain priorities. The ward sister sees what matters this hour; the administrator sees the week; the group director sees every facility at once — the same truth at every level.</p></div></div><div class="dd green" data-reveal>
-          <div class="dd-n">02</div>
-          <div><h3>It saves the machine before it dies</h3><p>Monitors, pumps, imaging machines, and cold-chain fridges each learn their own normal and flag drift before failure. In terrains where a broken machine waits months for a distant service visit, predicting the failure and pre-ordering the part is the difference between a working clinic and a closed room — and the first saved vaccine fridge pays for the system.</p></div></div><div class="dd green" data-reveal>
-          <div class="dd-n">03</div>
-          <div><h3>It sorts who needs the clinician first</h3><p>Readings gathered by stations and companions are sorted by urgency, so the clinician's queue begins with the person who most needs them. Alpha flags and sorts; it never diagnoses. The words are careful — 'needs review', never 'has condition' — and a clinician always makes the judgment.</p></div></div><div class="dd green" data-reveal>
-          <div class="dd-n">04</div>
-          <div><h3>It links many small clinics into one system</h3><p>A district's clinics share one awareness picture, one supply plan, one equipment-health board, and one roster of visiting specialists routed where the need is. This is how thin coverage becomes a working system without building new hospitals.</p></div></div></div></div></section><section class="sec-sm"><div class="wrap">
-      <div class="sec-head" data-reveal><span class="eyebrow">Keep exploring</span><h2>Related</h2></div>
-      <div class="xlinks"><a class="xlink green" href="ai.html" data-reveal><span>AI · the thinking layer</span><span class="arw">→</span></a><a class="xlink green" href="healthcare.html" data-reveal><span>Healthcare</span><span class="arw">→</span></a><a class="xlink green" href="research-sight.html" data-reveal><span>Sight · research</span><span class="arw">→</span></a></div></div></section><section class="sec"><div class="wrap"><div class="band" data-reveal>
-    <h2>Give the day a clear view.</h2><p>We've started with facility awareness in real hospitals and clinic networks. Tell us where the day runs on firefighting.</p>
+        <h3 class="glow-green">AI in Healthcare</h3><p>A facility that knows itself — beds, queues, supplies, equipment health — on one honest page. It measures and flags; a clinician concludes.</p><span class="go">AI · Healthcare →</span>
+      </a>
+    </div></div></section><section class="sec-sm"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Keep exploring</span><h2>Go deeper on AI</h2></div>
+      <div class="xlinks"><a class="xlink red" href="ai-defense.html" data-reveal><span>AI in Defense</span><span class="arw">→</span></a><a class="xlink red" href="ai-healthcare.html" data-reveal><span>AI in Healthcare</span><span class="arw">→</span></a><a class="xlink red" href="research-sight.html" data-reveal><span>Sight · research</span><span class="arw">→</span></a></div></div></section><section class="sec"><div class="wrap"><div class="band" data-reveal>
+    <h2>See what your place has been trying to tell you.</h2><p>We've started placing awareness spines in real facilities and protected sites. Tell us about yours.</p>
     <div class="actions"><a class="btn btn-red" href="contact.html">Contact us <span class="arw">→</span></a></div>
   </div></div></section><footer class="foot"><div class="wrap">
     <div class="foot-top">
@@ -516,6 +626,19 @@ a.card h3{transition:color .3s var(--ease)}
     burger.addEventListener('click',function(){ menu.classList.toggle('open'); });
     menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
   }
+
+  // mega-menu accordion on mobile (tap top-level to expand its panel)
+  document.querySelectorAll('.mm-top').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      if(window.matchMedia('(max-width:900px)').matches){
+        e.preventDefault();
+        var item=btn.closest('.mm-item');
+        var wasOpen=item.classList.contains('open');
+        document.querySelectorAll('.mm-item.open').forEach(function(i){if(i!==item)i.classList.remove('open');});
+        item.classList.toggle('open',!wasOpen);
+      }
+    });
+  });
 
   // scroll reveal
   var io=new IntersectionObserver(function(es){
