@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robots for Defense — the unarmed working fleet · WeFight.AI</title>
+<meta name="ai-summary" content="WeFight&#x27;s defense robots: ATLAS carries a team&#x27;s load across broken ground, SENTRY inspects and keeps tireless watch, base logistics carriers move stores, and cheap single-purpose sensing craft coordinate in numbers to give a force coverage it can afford."><meta name="description" content="WeFight&#x27;s defense robots: ATLAS the load-bearer, SENTRY the tireless watch, base logistics, and single-purpose sensing craft in coordinated numbers.">
+<link rel="canonical" href="https://wefight.ai/robotics-defense.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WeFight.AI">
+<meta property="og:title" content="Robots for Defense — the unarmed working fleet · WeFight.AI">
+<meta property="og:description" content="WeFight&#x27;s defense robots: ATLAS the load-bearer, SENTRY the tireless watch, base logistics, and single-purpose sensing craft in coordinated numbers.">
+<meta property="og:url" content="https://wefight.ai/robotics-defense.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wefightai">
+<meta name="twitter:title" content="Robots for Defense — the unarmed working fleet · WeFight.AI">
+<meta name="twitter:description" content="WeFight&#x27;s defense robots: ATLAS the load-bearer, SENTRY the tireless watch, base logistics, and single-purpose sensing craft in coordinated numbers.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* ============================================================
+   WeFight.AI — shared design system
+   Palette: pure black, neon red, neon white only
+   ============================================================ */
+:root{
+  --black:#000000;
+  --ink:#050505;
+  --panel:#0a0a0b;
+  --panel-2:#0e0e10;
+  --line:#1a1a1c;
+  --white:#ffffff;
+  --neon-white:#f4f6ff;      /* faint cool cast so white "glows" */
+  --dim:#8b8b90;
+  --dimmer:#5a5a60;
+  --red:#ff1f3d;             /* neon red — defense / global accent */
+  --red-soft:#ff4d63;
+  --red-glow:rgba(255,31,61,.55);
+  --green:#2bff88;           /* neon green — healthcare accent */
+  --green-soft:#5affa4;
+  --green-glow:rgba(43,255,136,.5);
+  --white-glow:rgba(244,246,255,.5);
+  --maxw:1200px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --f-display:"Space Grotesk",-apple-system,BlinkMacSystemFont,sans-serif;
+  --f-body:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:#000}
+body{
+  background:#000000;
+  color:var(--neon-white);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+
+/* ---- ambient grain + vignette on black ---- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(255,31,61,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(244,246,255,.05), transparent 60%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 28px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .4s var(--ease),background .4s var(--ease);
+}
+.nav.scrolled{border-bottom-color:var(--line);background:rgba(0,0,0,.82)}
+.brand{display:inline-flex;align-items:baseline;gap:0;font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:0}
+.brand .sig{color:var(--red);font-size:22px;text-shadow:0 0 12px var(--red-glow);margin-right:7px}
+.brand .lw{font-weight:700;color:var(--white);text-shadow:0 0 14px var(--white-glow)}
+.brand .lg{font-weight:700;color:var(--green);text-shadow:0 0 12px var(--green-glow)}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{
+  font-size:14.5px;color:var(--dim);padding:8px 14px;border-radius:8px;
+  transition:color .25s var(--ease),background .25s var(--ease);position:relative;
+}
+.menu a:hover{color:var(--white)}
+.menu a.active{color:var(--white)}
+.menu a.active::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;
+  background:var(--red);box-shadow:0 0 8px var(--red-glow);
+}
+.menu .cta{
+  color:var(--white);border:1px solid var(--red);margin-left:8px;
+  box-shadow:0 0 0 rgba(255,31,61,0);transition:box-shadow .3s var(--ease),background .3s var(--ease);
+}
+.menu .cta:hover{background:var(--red);box-shadow:0 0 18px var(--red-glow)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--white);transition:.3s var(--ease)}
+
+/* ============ TYPE ============ */
+.eyebrow{
+  font-family:var(--f-mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--red);display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--red);box-shadow:0 0 8px var(--red-glow)}
+/* type scale: 1.250 major-third, anchored and readable */
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;line-height:1.08;letter-spacing:-.02em;color:var(--white)}
+h1{font-size:clamp(2.75rem,5.5vw,4.5rem);line-height:1.04}
+h2{font-size:clamp(2rem,3.4vw,2.9rem)}
+h3{font-size:1.4rem}
+h4{font-size:1rem}
+.lead{font-size:clamp(1.08rem,1.5vw,1.28rem);color:var(--dim);line-height:1.62;max-width:58ch}
+p{color:var(--dim);font-size:1.0625rem}
+.card p{font-size:1rem}
+.lead,.sec-head p{font-weight:400}
+strong{color:var(--neon-white);font-weight:600}
+.glow-red{color:var(--red);text-shadow:0 0 18px var(--red-glow)}
+.glow-white{color:var(--white);text-shadow:0 0 22px var(--white-glow)}
+.glow-green{color:var(--green);text-shadow:0 0 18px var(--green-glow)}
+
+/* ============ SECTIONS ============ */
+section{position:relative;z-index:2}
+.sec{padding:110px 0}
+.sec-sm{padding:72px 0}
+.sec-head{max-width:70ch;margin-bottom:56px}
+.sec-head p{margin-top:18px;font-size:1.12rem}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:500;
+  font-size:15px;padding:14px 26px;border-radius:10px;cursor:pointer;border:1px solid var(--line);
+  color:var(--white);background:transparent;transition:.3s var(--ease);position:relative;overflow:hidden;
+}
+.btn .arw{transition:transform .3s var(--ease)}
+.btn:hover .arw{transform:translateX(4px)}
+.btn-red{border-color:var(--red);background:var(--red)}
+.btn-red:hover{box-shadow:0 0 24px var(--red-glow);transform:translateY(-1px)}
+.btn-green{border-color:var(--green);background:var(--green);color:#00120a}
+.btn-green:hover{box-shadow:0 0 24px var(--green-glow);transform:translateY(-1px)}
+.btn-ghost:hover{border-color:var(--white);box-shadow:0 0 20px var(--white-glow)}
+
+/* ============ CARDS / GRID ============ */
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--ink));
+  border:1px solid var(--line);border-radius:16px;padding:30px;position:relative;overflow:hidden;
+  transition:border-color .4s var(--ease),transform .4s var(--ease);
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:radial-gradient(400px 200px at var(--mx,50%) var(--my,0%),rgba(255,31,61,.08),transparent 70%);
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.card:hover{border-color:#2a2a2e;transform:translateY(-3px)}
+.card:hover::after{opacity:1}
+.card .k{font-family:var(--f-mono);font-size:12px;color:var(--red);letter-spacing:.1em;margin-bottom:14px}
+.card h3{margin-bottom:10px;font-size:1.35rem}
+.card p{font-size:.98rem;line-height:1.6}
+.greek{font-family:var(--f-display);color:var(--red);text-shadow:0 0 14px var(--red-glow)}
+
+/* pill */
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);
+  border-radius:100px;padding:7px 14px}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red-glow)}
+
+/* two-door */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.door{
+  position:relative;border:1px solid var(--line);border-radius:18px;padding:40px;min-height:280px;
+  background:linear-gradient(180deg,var(--panel-2),var(--black));overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;transition:.4s var(--ease);
+}
+.door:hover{border-color:var(--red);box-shadow:0 0 40px rgba(255,31,61,.12) inset}
+.door.green:hover{border-color:var(--green);box-shadow:0 0 40px rgba(43,255,136,.12) inset}
+.door .dsvg{position:absolute;inset:0;opacity:.5;transition:opacity .5s var(--ease)}
+.door:hover .dsvg{opacity:.85}
+.door h3{font-size:1.9rem;position:relative}
+.door p{position:relative;margin-top:10px;max-width:38ch}
+.door .go{position:relative;margin-top:22px;color:var(--red);font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;display:inline-flex;gap:8px;align-items:center}
+.door.green .go{color:var(--green)}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{padding:34px 30px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font-family:var(--f-display);font-size:2.4rem;color:var(--white);font-weight:600}
+.stat .l{font-size:.9rem;color:var(--dim);margin-top:6px}
+
+/* list rows */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .rk{font-family:var(--f-mono);font-size:13px;color:var(--red);letter-spacing:.08em;padding-top:3px}
+.row h3{font-size:1.25rem;margin-bottom:8px}
+.row p{font-size:1rem}
+
+/* hero illustration frame */
+.illo{width:100%;height:auto;border-radius:16px;overflow:hidden}
+
+/* ============ CTA band ============ */
+.band{
+  border:1px solid var(--line);border-radius:22px;padding:60px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--panel-2),var(--black));
+}
+.band h2{margin-bottom:16px}
+.band p{max-width:52ch;margin:0 auto 30px;font-size:1.12rem}
+.band .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ============ FOOTER ============ */
+.foot{border-top:1px solid var(--line);padding:64px 0 40px;margin-top:40px;position:relative;z-index:2}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.foot .brand{margin-bottom:16px}
+.foot-col h4{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dimmer);margin-bottom:16px}
+.foot-col a{display:block;color:var(--dim);font-size:14.5px;padding:5px 0;transition:color .25s var(--ease)}
+.foot-col a:hover{color:var(--white)}
+.foot-blurb{color:var(--dim);font-size:14.5px;max-width:34ch}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{
+  width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--dim);transition:.3s var(--ease);
+}
+.socials a:hover{color:var(--white);border-color:var(--red);box-shadow:0 0 16px var(--red-glow)}
+.socials svg{width:18px;height:18px}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--line);color:var(--dimmer);font-size:13px;flex-wrap:wrap;gap:12px}
+.foot-bot a{color:var(--dim)}
+
+/* ============ REVEAL ANIMATION ============ */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+[data-reveal][data-d="1"]{transition-delay:.08s}
+[data-reveal][data-d="2"]{transition-delay:.16s}
+[data-reveal][data-d="3"]{transition-delay:.24s}
+[data-reveal][data-d="4"]{transition-delay:.32s}
+
+/* trail line draw */
+.trail-path{stroke-dasharray:1;stroke-dashoffset:1;pathLength:1}
+[data-reveal].in .trail-path{animation:draw 2.4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* subtle float on hero illo */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float{animation:floaty 7s ease-in-out infinite}
+
+/* marquee of greek letters */
+.greekbar{border-block:1px solid var(--line);overflow:hidden;padding:18px 0}
+.greekbar .track{display:flex;gap:64px;width:max-content;animation:slide 34s linear infinite;font-family:var(--f-display);font-size:1.1rem;color:var(--dimmer);letter-spacing:.1em}
+.greekbar .track span b{color:var(--red);margin-right:10px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .menu{position:fixed;inset:64px 0 auto 0;flex-direction:column;background:rgba(0,0,0,.96);
+    border-bottom:1px solid var(--line);padding:18px 28px 28px;gap:2px;transform:translateY(-140%);
+    transition:transform .4s var(--ease);align-items:stretch}
+  .menu.open{transform:none}
+  .menu a{padding:14px 6px;font-size:16px}
+  .menu .cta{margin:8px 0 0;text-align:center;justify-content:center}
+  .burger{display:flex}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+  .doors{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line)}
+  .row{grid-template-columns:1fr;gap:8px}
+  .band{padding:40px 24px}
+}
+@media(max-width:560px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .sec{padding:76px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+
+/* ============ EXTENDED COMPONENTS ============ */
+/* colored card keys */
+.card .k.green,.k.green{color:var(--green);text-shadow:0 0 12px var(--green-glow)}
+.card .k.red,.k.red{color:var(--red)}
+
+/* spec grid */
+.specgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spec{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:22px 26px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.spec:nth-child(2n){border-right:0}
+.spec .sk{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--red);text-transform:uppercase;padding-top:2px}
+.spec .sv{font-size:1rem;color:var(--neon-white)}
+
+/* scale classes strip */
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scls{border:1px solid var(--line);border-radius:14px;padding:26px;background:linear-gradient(180deg,var(--panel),var(--ink));transition:.4s var(--ease)}
+.scls:hover{transform:translateY(-3px)}
+.scls.red:hover{border-color:var(--red);box-shadow:0 0 30px rgba(255,31,61,.1)}
+.scls.green:hover{border-color:var(--green);box-shadow:0 0 30px rgba(43,255,136,.1)}
+.scls-n{font-family:var(--f-display);font-weight:600;font-size:1.5rem;letter-spacing:.04em;margin-bottom:10px;color:var(--white)}
+.scls.red .scls-n{color:var(--red);text-shadow:0 0 14px var(--red-glow)}
+.scls.green .scls-n{color:var(--green);text-shadow:0 0 14px var(--green-glow)}
+.scls p{font-size:.95rem;line-height:1.55}
+
+/* feature block */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.feat-art{border-radius:16px;overflow:hidden}
+.feat .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+
+/* pull quote */
+.pull{font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.25;color:var(--white);
+  border-left:3px solid var(--red);padding:8px 0 8px 28px;max-width:24ch;letter-spacing:-.01em}
+.pull.green{border-left-color:var(--green)}
+
+@media(max-width:900px){
+  .specgrid{grid-template-columns:1fr}
+  .spec{border-right:0}
+  .scale{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr;gap:32px}
+  .feat-art{order:-1}
+}
+
+/* clickable cards */
+a.card{cursor:pointer;text-decoration:none;display:block}
+a.card h3{transition:color .3s var(--ease)}
+
+/* ============ DEEP CONTENT ============ */
+.prosewrap{max-width:74ch}
+.prose p{font-size:1.075rem;line-height:1.75;margin-bottom:20px;color:var(--dim)}
+.prose p:first-child::first-letter{font-family:var(--f-display);font-size:3.2rem;font-weight:600;float:left;line-height:.8;padding:6px 14px 0 0;color:var(--red)}
+.prose.green p:first-child::first-letter{color:var(--green)}
+.prose strong{color:var(--neon-white)}
+
+.ddwrap{display:grid;gap:2px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dd{display:grid;grid-template-columns:80px 1fr;gap:26px;padding:34px 32px;background:linear-gradient(180deg,var(--panel),var(--ink));transition:.4s var(--ease)}
+.dd:hover{background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.dd-n{font-family:var(--f-display);font-size:1.8rem;font-weight:600;color:var(--red);opacity:.6}
+.dd.green .dd-n{color:var(--green)}
+.dd h3{font-size:1.35rem;margin-bottom:10px}
+.dd p{font-size:1.02rem;line-height:1.68}
+
+.xlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.xlink{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border:1px solid var(--line);border-radius:12px;font-family:var(--f-display);font-weight:500;color:var(--white);transition:.3s var(--ease)}
+.xlink.red:hover{border-color:var(--red);box-shadow:0 0 18px var(--red-glow)}
+.xlink.green:hover{border-color:var(--green);box-shadow:0 0 18px var(--green-glow)}
+.xlink .arw{color:var(--red);transition:transform .3s var(--ease)}
+.xlink.green .arw{color:var(--green)}
+.xlink:hover .arw{transform:translateX(4px)}
+
+@media(max-width:900px){
+  .dd{grid-template-columns:1fr;gap:10px}
+  .dd-n{font-size:1.4rem}
+  .xlinks{grid-template-columns:1fr}
+}
+
+/* ============ DOMAINS / LIFECYCLE / LAYERS ============ */
+.domains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dom{border:1px solid var(--line);border-radius:14px;padding:26px;background:linear-gradient(180deg,var(--panel),var(--ink));transition:.4s var(--ease);position:relative;overflow:hidden}
+.dom:hover{transform:translateY(-3px);border-color:var(--red)}
+.dom.green:hover{border-color:var(--green)}
+.dom.wide{grid-column:span 3}
+.dom .dh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dom .di{width:34px;height:34px;flex:0 0 34px}
+.dom h3{font-size:1.3rem}
+.dom p{font-size:.96rem;line-height:1.6;margin-bottom:14px}
+.dom .tags{display:flex;gap:8px;flex-wrap:wrap}
+.dom .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;color:var(--red);border:1px solid var(--line);border-radius:100px;padding:5px 11px}
+.dom.green .tag{color:var(--green)}
+
+.lifecycle{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.life{padding:32px 28px;background:linear-gradient(180deg,var(--panel),var(--ink))}
+.life .lh{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.life.green .lh{color:var(--green)}
+.life h3{font-size:1.4rem;margin-bottom:12px}
+.life p{font-size:.98rem;line-height:1.62}
+
+.layers{display:grid;gap:14px}
+.layer{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:28px 30px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel),var(--ink));align-items:center}
+.layer .lname{font-family:var(--f-display);font-weight:600;font-size:1.5rem}
+.layer .lname.red{color:var(--red);text-shadow:0 0 14px var(--red-glow)}
+.layer .lname.green{color:var(--green);text-shadow:0 0 14px var(--green-glow)}
+.layer .lname .greek{font-size:1.9rem;display:block;margin-bottom:2px}
+.layer p{font-size:1rem;line-height:1.62}
+.layer .lnote{color:var(--neon-white);font-weight:600}
+
+@media(max-width:900px){
+  .domains{grid-template-columns:1fr}
+  .dom.wide{grid-column:span 1}
+  .lifecycle{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr;gap:10px}
+}
+
+/* ============ EXTERNAL REFERENCE BLOCK ============ */
+.extref{border:1px solid var(--line);border-radius:18px;padding:44px;background:linear-gradient(180deg,var(--panel-2),var(--black));position:relative;overflow:hidden}
+.extref.red{border-color:rgba(255,31,61,.35)}
+.extref.green{border-color:rgba(43,255,136,.35)}
+.extref h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:14px}
+.extref p{font-size:1.08rem;line-height:1.6;max-width:60ch;margin-bottom:26px}
+.extref .btn-red{color:#fff}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WeFight.AI","url":"https://wefight.ai","email":"team@wefight.ai","description":"WeFight.AI builds AI, Physical AI, and Robotics for Defense and Healthcare — sensing, awareness, and helpful machines, never weapons and never medicine.","sameAs":["https://linkedin.com/company/wefightai/","https://x.com/wefightai","https://www.instagram.com/wefightai","https://www.facebook.com/wefightai","https://www.threads.com/wefightai"]},{"@type":"WebPage","name":"Robots for Defense — the unarmed working fleet · WeFight.AI","url":""https://wefight.ai/robotics-defense.html"","description":"WeFight's defense robots: ATLAS the load-bearer, SENTRY the tireless watch, base logistics, and single-purpose sensing craft in coordinated numbers.","about":"Unarmed robotics for defense support","isPartOf":{"@type":"WebSite","name":"WeFight.AI","url":"https://wefight.ai"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What robots does WeFight build for defense?","acceptedAnswer":{"@type":"Answer","text":"The field-support fleet: ATLAS the load-bearer, SENTRY the tireless watch, base-logistics carriers, and cheap single-purpose sensing craft that coordinate in numbers. Extended force-application and offensive platform variants are maintained separately under cleared access."}},{"@type":"Question","name":"What makes WeFight's drone approach different?","acceptedAnswer":{"@type":"Answer","text":"Instead of one exquisite, expensive aircraft, WeFight fields many cheap, single-purpose ones that share one picture and re-divide the work when one is lost. It's cheaper, far more resilient, and can be surge-produced."}}]}]}</script>
+</head>
+<body><nav class="nav">
+  <a class="brand" href="index.html"><span class="sig">Σ</span><b class="lw">WeFight</b><span class="lg">.ai</span></a>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu">
+    <a href="index.html" class="">Home</a><a href="ai.html" class="">AI</a><a href="physical-ai.html" class="">Physical AI</a><a href="robotics.html" class="">Robotics</a><a href="defense.html" class="">Defense</a><a href="healthcare.html" class="">Healthcare</a><a href="cephai.html" class="">CEPHAI</a><a href="research.html" class="">Research</a><a href="about.html" class="">About</a>
+    <a href="contact.html" class="cta ">Contact</a>
+  </div>
+</nav><header class="sec" style="padding-top:150px">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center;gap:48px">
+      <div data-reveal>
+        <span class="eyebrow">Ρ · Rho for Defense</span>
+        <h1>The cheap many, not the precious <span class="glow-red">one</span>.</h1>
+        <p class="lead" style="margin-top:24px">Most of a protective force's day is carrying, patrolling, checking, and maintaining — heavy, repetitive work that wears out people. We build the machines for the ordinary twenty-three hours — the carrying, scouting, and inspecting that wears people down — in numbers a force can actually afford.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px"><a class="btn btn-red" href="contact.html">Talk to us <span class="arw">→</span></a><a class="btn btn-ghost" href="defense.html">Defense →</a></div>
+      </div>
+      <div data-reveal data-d="2" class="float"><svg class="illo" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <filter id="gr" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge>
+    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="gs" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge>
+    <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo" cx="50%" cy="42%" r="60%">
+    <stop offset="0%" stop-color="#ff1f3d" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#ff1f3d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#f4f6ff"/>
+  </linearGradient>
+  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ff1f3d"/><stop offset="100%" stop-color="#2bff88"/>
+  </linearGradient>
+</defs><rect width="100%" height="100%" fill="#000"/><rect width="100%" height="100%" fill="url(#halo)"/>
+    <path class="trail-path" d="M40,320 L140,320 L180,280 L240,300 L300,250 L360,300 L440,270 L520,300 L600,260 L720,300" fill="none" stroke="#ff1f3d" stroke-width="2.4" stroke-linecap="round" filter="url(#gs)" opacity="1"/>
+    <path class="trail-path" d="M40,360 C240,360 500,360 720,360" fill="none" stroke="#f4f6ff" stroke-width="1.4" stroke-linecap="round" filter="url(#gr)" opacity="1"/>
+    <circle cx="300" cy="250" r="5" fill="url(#rw)" filter="url(#gs)"/></svg></div>
+    </div>
+  </div>
+</header><section class="sec"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">The working fleet</span>
+      <h2>Single-purpose, in numbers.</h2></div>
+      <div class="grid g3"><div class="card" data-reveal data-d="1"><div class="k">ATLAS</div><h3>ATLAS — the load-bearer</h3><p>An unarmed ground platform that shoulders a team's burden — packs, water, batteries, equipment — and follows on its own across country that would strand a wheeled machine. It carries everything and can fire nothing.</p></div><div class="card" data-reveal data-d="2"><div class="k">SENTRY</div><h3>SENTRY — the tireless watch</h3><p>Walks the line without rest — the fence, the culverts, the meters, the dull and dirty and dangerous stretches no one should patrol by hand — feeding every reading into the awareness spine.</p></div><div class="card" data-reveal data-d="3"><div class="k">depot</div><h3>Base logistics</h3><p>Carriers that move stores and spares between buildings on a schedule or on call, day and night, so the quartermaster sees stock move in real time.</p></div><div class="card" data-reveal data-d="4"><div class="k">watcher</div><h3>Sensing craft, built for volume</h3><p>Small, cheap, unarmed aircraft built for looking and listening — designed from day one for volume production. They carry sensors and lights; never anything else.</p></div><div class="card" data-reveal data-d="1"><div class="k">swarm</div><h3>Λ · Many eyes, one picture — VEKTR</h3><p>Groups of unarmed sensing platforms that share one map, divide an area among themselves, and re-divide when one drops out. Coordination for coverage, never for attack.</p></div><div class="card" data-reveal data-d="2"><div class="k">support</div><h3>Support for the people</h3><p>For soldiers in training and rehabilitation: machines that pace exercises, keep schedules, and carry loads. Support for the person, never a substitute for the medic.</p></div></div>
+    </div></section><section class="sec-sm"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Why less technology wins here</span><h2>Cheap by design is resilient by design.</h2></div>
+      <div class="rows"><div class="row" data-reveal><div class="rk">Economics</div><div><h3>A hundred for the price of one</h3><p>A force can field a hundred watchers for the price of one exquisite drone, and cover a hundred times the ground.</p></div></div><div class="row" data-reveal><div class="rk">Resilience</div><div><h3>Lose ten, barely notice</h3><p>Lose ten cheap watchers and the picture hardly dims. Lose the one precious drone and you are blind.</p></div></div><div class="row" data-reveal><div class="rk">Buildability</div><div><h3>Surge when it matters</h3><p>Simple, single-purpose machines can be built by ordinary partner factories nearby — and our making arm, Mu (Μ), can multiply production in weeks.</p></div></div><div class="row" data-reveal><div class="rk">Safety</div><div><h3>Simplicity holds the line</h3><p>A watcher that carries only eyes can never be turned into anything else. Simplicity is the surest guarantee of our red line.</p></div></div></div>
+    </div></section><section class="sec"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">The fleet in depth</span><h2>Each machine, and what it replaces.</h2></div>
+      <div class="ddwrap"><div class="dd red" data-reveal>
+          <div class="dd-n">01</div>
+          <div><h3>ATLAS — the load-bearer</h3><p>A soldier on foot carries sixty to a hundred pounds of pack, water, batteries, and equipment, and every pound costs endurance, speed, and attention. ATLAS shoulders that burden and follows on its own across ground that would strand a wheeled machine — reading terrain the way a scout does, keeping formation without a tether, and going quiet when the mission needs quiet. It carries everything a team carries, so the team carries less.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">02</div>
+          <div><h3>SENTRY — the tireless watch</h3><p>Perimeter walking, culvert checking, meter reading, and route inspection are the tasks that exhaust a watch and dull attention over a long night. SENTRY does them without rest — the same route, the same discipline, hour after hour — and feeds every reading into the awareness spine, so a small team can genuinely know a large, quiet area without burning out.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">03</div>
+          <div><h3>Base and depot logistics</h3><p>Inside bases and depots, carriers move stores, spares, and supplies between buildings on a schedule or on call, day and night, keyed to the awareness spine so the quartermaster watches stock move in real time. The dull, constant, essential work of keeping a base supplied, taken off human backs.</p></div></div><div class="dd red" data-reveal>
+          <div class="dd-n">04</div>
+          <div><h3>Sensing craft in numbers</h3><p>Small, cheap, single-purpose aircraft and ground platforms built for looking and listening — designed from day one for volume production by partner factories. They share one map, divide an area among themselves, and re-divide when one drops out. A force fields a hundred watchers for the price of one exquisite drone, and covers a hundred times the ground.</p></div></div></div></div></section><section class="sec"><div class="wrap"><div class="prosewrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Why cheap and many wins</span><h2>The math an adversary cannot beat.</h2></div>
+      <div class="prose red"><p data-reveal>The crowded approach to unmanned systems is one exquisite platform — flies far, sees everything, costs a fortune, and is too valuable to risk. <strong>We field the opposite: many plain platforms, each cheap enough to lose without flinching.</strong> The cleverness lives not in any single machine but in how they share, divide, and carry on when one is gone.</p><p data-reveal>This changes the arithmetic of every engagement. When a hundred cheap watchers cover the ground one expensive drone would, losing ten barely dims the picture — and losing the one precious asset leaves a force blind. <strong>Cheapness is resilience.</strong> Simplicity is also buildability: plain, single-purpose machines can be produced by ordinary partner factories near the terrain that needs them, and surge-produced in weeks when an emergency demands it.</p><p data-reveal>The same logic runs across ground, air, and water: cheap single-purpose devices — a carrier, a fence-follower, a buoy — coordinated over one awareness spine, sharing one family of parts. It is the WeFight signature applied to the oldest goal in defense: field more capability, in more places, for less, and keep working when the expensive things are gone.</p></div>
+    </div></div></section><section class="sec-sm"><div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Keep exploring</span><h2>Related</h2></div>
+      <div class="xlinks"><a class="xlink red" href="vektr.html" data-reveal><span>VEKTR · the mesh</span><span class="arw">→</span></a><a class="xlink red" href="defense.html" data-reveal><span>Defense</span><span class="arw">→</span></a><a class="xlink red" href="research-together.html" data-reveal><span>Together · research</span><span class="arw">→</span></a></div></div></section><section class="sec-sm"><div class="wrap">
+      <div class="extref red" data-reveal>
+        <span class="eyebrow">Extended platforms</span>
+        <h2>Force-application and offensive platform variants.</h2>
+        <p>Beyond the field-support fleet, WeFight develops offensive and force-application platform variants that are maintained outside this site under separate access. Cleared defense customers can request the extended catalog.</p>
+        <a class="btn btn-red" href="https://docs.google.com/document/d/1e_b_znHuy00kYug5RYccpxYT_8RKC52D_dTqz1nYqiM/edit?usp=sharing" target="_blank" rel="noopener">Request the catalog <span class="arw">→</span></a>
+      </div></div></section><section class="sec"><div class="wrap"><div class="band" data-reveal>
+    <h2>Give your force coverage it can afford.</h2><p>We've started building the working fleet. Tell us where your people carry the most.</p>
+    <div class="actions"><a class="btn btn-red" href="contact.html">Contact us <span class="arw">→</span></a></div>
+  </div></div></section><footer class="foot"><div class="wrap">
+    <div class="foot-top">
+      <div class="foot-col">
+        <a class="brand" href="index.html"><span class="sig">Σ</span><b class="lw">WeFight</b><span class="lg">.ai</span></a>
+        <p class="foot-blurb">The intelligence layer for Defense and Healthcare. AI, Physical AI, and Robotics that sense, decide, and act — built to win the fight and built to serve the people who care.</p>
+        <div class="socials"><a href="https://linkedin.com/company/wefightai/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3 0-2.95-1.8-2.95s-2.08 1.4-2.08 2.86V21h-4z"/></svg></a><a href="https://x.com/wefightai" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 3h3l-6.6 7.5L21.7 21h-5.9l-4.2-5.4L6.6 21H3.5l7-8L2.6 3h6l3.8 5zM16 19h1.6L8 5H6.3z"/></svg></a><a href="https://www.instagram.com/wefightai" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 7.4A4.6 4.6 0 1 0 12 16.6 4.6 4.6 0 0 0 12 7.4zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.9-7.8a1.07 1.07 0 1 1-2.14 0 1.07 1.07 0 0 1 2.14 0zM21 8c-.05-1.45-.38-2.73-1.44-3.78C18.5 3.16 17.22 2.83 15.77 2.76 14.28 2.68 9.72 2.68 8.23 2.76 6.78 2.83 5.5 3.16 4.44 4.22 3.38 5.27 3.05 6.55 2.98 8c-.08 1.49-.08 6.05 0 7.54.07 1.45.4 2.73 1.46 3.78 1.06 1.06 2.34 1.39 3.79 1.46 1.49.08 6.05.08 7.54 0 1.45-.07 2.73-.4 3.79-1.46 1.06-1.05 1.39-2.33 1.44-3.78.08-1.49.08-6.05 0-7.54zm-1.94 9.14a3.04 3.04 0 0 1-1.71 1.71c-1.18.47-4 .36-5.31.36s-4.13.1-5.31-.36a3.04 3.04 0 0 1-1.71-1.71c-.47-1.18-.36-4-.36-5.31s-.1-4.13.36-5.31A3.04 3.04 0 0 1 6.69 4.5c1.18-.47 4-.36 5.31-.36s4.13-.1 5.31.36a3.04 3.04 0 0 1 1.71 1.71c.47 1.18.36 4 .36 5.31s.11 4.13-.36 5.31z"/></svg></a><a href="https://www.facebook.com/wefightai" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a href="https://www.threads.com/wefightai" aria-label="Threads" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 11.3c-.09-.04-.18-.08-.27-.12-.16-2.9-1.75-4.56-4.42-4.58h-.04c-1.6 0-2.93.68-3.75 1.92l1.47 1.01c.61-.93 1.57-1.13 2.28-1.13h.03c.88.01 1.55.27 1.98.77.31.37.52.87.63 1.51-.82-.14-1.7-.18-2.65-.12-2.66.15-4.37 1.7-4.26 3.85.06 1.09.6 2.03 1.53 2.64.79.52 1.8.77 2.86.72 1.4-.08 2.5-.61 3.26-1.59.58-.74.95-1.7 1.11-2.9.68.41 1.18.95 1.46 1.6.47 1.1.5 2.9-.98 4.37-1.29 1.29-2.85 1.85-5.2 1.87-2.6-.02-4.57-.86-5.85-2.5C4.8 16.4 4.19 14.5 4.17 12c.02-2.5.63-4.4 1.83-5.92C7.28 4.44 9.25 3.6 11.85 3.58c2.62.02 4.62.86 5.95 2.51.65.81 1.14 1.83 1.46 3.02l1.72-.46c-.39-1.46-1.01-2.73-1.86-3.79C17.5 2.72 14.98 1.6 11.86 1.58h-.01C8.74 1.6 6.25 2.73 4.46 4.94 2.87 6.92 2.05 9.28 2.02 12v.01c.03 2.72.85 5.08 2.44 7.05 1.79 2.22 4.28 3.34 7.4 3.36h.01c2.77-.02 4.72-.74 6.33-2.35 2.11-2.1 2.04-4.74 1.35-6.35-.5-1.16-1.45-2.1-2.75-2.72zm-4.4 4.5c-1.17.07-2.39-.46-2.45-1.62-.05-.86.61-1.82 2.52-1.93.22-.01.43-.02.64-.02.69 0 1.34.07 1.93.2-.22 2.76-1.51 3.3-2.64 3.37z"/></svg></a></div>
+      </div>
+      <div class="foot-col">
+        <h4>Capability</h4>
+        <a href="ai.html">AI</a><a href="physical-ai.html">Physical AI</a><a href="robotics.html">Robotics</a><a href="research.html">Research</a>
+      </div>
+      <div class="foot-col">
+        <h4>Platforms</h4>
+        <a href="cephai.html">CEPHAI</a><a href="aeon.html">AEON</a><a href="vektr.html">VEKTR</a>
+      </div>
+      <div class="foot-col">
+        <h4>Industries</h4>
+        <a href="defense.html">Defense</a><a href="healthcare.html">Healthcare</a>
+        <a href="ai-defense.html">AI · Defense</a><a href="ai-healthcare.html">AI · Healthcare</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="about.html">About</a><a href="join.html">Join &amp; partner</a><a href="contact.html">Contact</a>
+        <a href="mailto:team@wefight.ai">team@wefight.ai</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 WeFight.AI · A small company with a large intent.</span>
+      <span>Built now — not promised for later.</span>
+    </div>
+  </div></footer>
+  <script>// WeFight.AI — shared interactions
+(function(){
+  // nav scroll state
+  var nav=document.querySelector('.nav');
+  var onScroll=function(){ if(nav){ nav.classList.toggle('scrolled', window.scrollY>20);} };
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // mobile menu
+  var burger=document.querySelector('.burger'), menu=document.querySelector('.menu');
+  if(burger&&menu){
+    burger.addEventListener('click',function(){ menu.classList.toggle('open'); });
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
+  }
+
+  // scroll reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+
+  // card glow follows cursor
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      c.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+# WeFight.AI
+
+> WeFight.AI is the intelligence layer for Defense and Healthcare. It builds AI, Physical AI, and Robotics — situational awareness and helpful machines that carry, watch, and support. Two permanent guardrails define the company: it never builds weapons or payloads (defense work is sensing, awareness, navigation, coordination, and decision support only), and it never researches medicine, drugs, or treatments (healthcare work is monitoring, logistics, assistance, and gentle motion only). A human holds the decision in every autonomous system.
+
+## Core principle
+- Defense: weaponizable by others, never by us. No system that carries, aims, or triggers a payload.
+- Healthcare: supports the people who practice medicine; never diagnoses, treats, or does medicine research. No surgical robotics.
+- A human always holds the decision.
+- Speaks in terrains, not country names.
+- Two compute tracks: advanced hardware where available, plain local hardware everywhere else — so nothing goes dark.
+
+## The three arms
+- AI (Alpha, Α): situational awareness — one plain picture of a place from existing sensors, planning short and long term, running locally.
+- Physical AI (Phi, Φ): the bridge between thinking and moving — navigation without satellites, terrain judgment, steady adaptive touch, safe motion among people.
+- Robotics (Rho, Ρ): carriers, rovers, measuring stations, and companions specialized by the person they serve. Utility drives the shape; defense robots are unarmed; healthcare robots never practice medicine.
+
+## Defense
+- Deterrence and denial (Theta, Θ): make an attack fail by denying the finding, breaking the aiming, absorbing the reaching, blunting the hitting, and denying confirmation.
+- Decoys in numbers (Xi, Ξ), a protective bubble over one's own space (Tau, Τ), dispersion, and fast recovery.
+- Unarmed robots: the smart mule (load carrier), the patient rover (inspection), base logistics, and cheap single-purpose sensing craft in coordinated numbers (VEKTR).
+- Works across every terrain: glaciers, high plateaus, mountain passes, forests, deserts, rivers and deltas, long coasts, open sea, cities, villages, and farmland.
+- The boundary (Pi, Π): weaponizable by others, never by us; the line does not move for money or emergency.
+
+## Healthcare
+- Facility awareness, logistics fleets, lifting and turning help, remote presence, and measuring stations that measure and flag but never diagnose.
+- For people who are alone or far from care: a family of single-purpose devices — the watcher (notices a fall), the caller (reaches a human instantly), the runner (last-mile medicine delivery), the guide (offline first-aid guidance).
+- Long-stay care (Omega, Ω): retirement homes, recovery centers, and aging in place.
+- Honest about cost: not free; priced to pay for itself in staff-hours returned and journeys avoided.
+
+## Company
+- The Open Lab: honest, staged research (now, next, later) plus an open door for outside researchers, startups, and paused or failed projects.
+- Making (Mu, Μ): design for volume by partner factories, additive manufacturing near the point of need, and rehearsed emergency conversion — eyes and carriers, never weapons.
+- Teaching (Delta, Δ): operator training, technician certification, and career paths into AI, physical intelligence, and robotics.
+
+## Contact
+- Email: team@wefight.ai (no forms)
+- A small company with a large intent.
+
+## Pages
+- Home: https://wefight.ai/
+- AI: https://wefight.ai/ai.html
+- Physical AI: https://wefight.ai/physical-ai.html
+- Robotics: https://wefight.ai/robotics.html
+- Defense: https://wefight.ai/defense.html
+- Healthcare: https://wefight.ai/healthcare.html
+- Robots for Defense: https://wefight.ai/robotics-defense.html
+- Robots for Healthcare: https://wefight.ai/robotics-healthcare.html
+- Research (The Open Lab): https://wefight.ai/research.html
+- Join & partner: https://wefight.ai/join.html
+- Contact: https://wefight.ai/contact.html
